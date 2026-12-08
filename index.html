@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNCC 主日週報與敬拜 PPT 自動化系統 — 同工操作指南</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: "PingFang TC", "PingFang SC", "Heiti TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  .hero {
+    background: linear-gradient(120deg, #173a6b 0%, #1e4e8c 60%, #2563eb 100%);
+    color: #fff;
+    padding: 36px 24px 30px;
+    text-align: center;
+  }
+  .hero h1 { margin: 0; font-size: 30px; font-weight: 900; }
+  .hero p { margin: 8px auto 0; max-width: 820px; font-size: 16px; opacity: 0.92; }
+  .hero-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .hero-btn:hover { transform: translateY(-1px); }
+  .hero-btn.primary { background: #fbbf24; color: #1e293b; }
+  .hero-btn.secondary { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
+  .nav-bar {
+    background: #fff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  .nav-pill {
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+  }
+  .nav-pill:hover { background: #dbeafe; border-color: #60a5fa; }
+  .container {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .video-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid #93c5fd;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+    overflow: hidden;
+  }
+  .video-card .hdr {
+    padding: 14px 22px;
+    background: #eff6ff;
+    border-bottom: 1px solid #bfdbfe;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .video-card h2 { margin: 0; font-size: 19px; color: #1e3a8a; }
+  .video-wrap { padding: 14px 22px 18px; }
+  .video-wrap video {
+    width: 100%;
+    border-radius: 10px;
+    background: #0f172a;
+    display: block;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+  }
+  .step-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    scroll-margin-top: 66px;
+  }
+  .step-hdr {
+    padding: 16px 22px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .pill {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .step-hdr h2 { margin: 0; font-size: 20px; color: #0f172a; }
+  .step-hdr .sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .img-wrap {
+    padding: 14px 22px 6px;
+    background: #fff;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+  .notes {
+    padding: 10px 26px 20px;
+    font-size: 15px;
+  }
+  .notes ul, .notes ol { margin: 8px 0; padding-left: 22px; }
+  .notes li { margin: 4px 0; }
+  .notes code {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+  }
+  .warn {
+    margin-top: 10px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    color: #7f1d1d;
+    font-size: 14.5px;
+  }
+  @media print {
+    body { background: #fff; }
+    .hero-actions, .nav-bar, .video-card { display: none !important; }
+    .container { max-width: 100%; margin: 12px 0; padding: 0; gap: 16px; }
+    .step-card { box-shadow: none; page-break-after: always; break-after: page; }
+    .step-card:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>📖 PNCC 主日週報與敬拜 PPT 自動化系統 — 同工操作指南</h1>
+    <p>PNCC Weekly Bulletin (.docx) &amp; Worship Slides (.pptx) — Step-by-Step Guide (English Google UI · Shared Drive + Personal Google Account)</p>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="#walkthrough-video">🎬 在線觀看 6 分鐘語音教學視頻</a>
+      <a class="hero-btn secondary" href="PNCC_User_Guide.pdf" download>📕 下載 11 頁高清 PDF 手冊</a>
+      <a class="hero-btn secondary" href="PNCC_User_Guide_Walkthrough.mp4" download>⬇️ 下載教學視頻 (.mp4)</a>
+    </div>
+  </div>
+  <nav class="nav-bar">
+    <a class="nav-pill" href="#step-01">1. 系統總覽</a><a class="nav-pill" href="#step-02">2. 管理員配置</a><a class="nav-pill" href="#step-03">3. 步驟 0A（必做一次）</a><a class="nav-pill" href="#step-04">4. 步驟 0B（實例）</a><a class="nav-pill" href="#step-05">5. 每週步驟 1</a><a class="nav-pill" href="#step-06">6. 每週步驟 2</a><a class="nav-pill" href="#step-07">7. 每週步驟 3A</a><a class="nav-pill" href="#step-08">8. 每週步驟 3B</a><a class="nav-pill" href="#step-09">9. 每週步驟 3C</a><a class="nav-pill" href="#step-10">10. 每週步驟 4</a><a class="nav-pill" href="#step-11">11. 速查與排錯</a>
+  </nav>
+  <main class="container">
+    <section class="video-card" id="walkthrough-video">
+      <div class="hdr">
+        <h2>🎬 6 分鐘全程語音講解視頻（手機 / 微信 / 電腦均可直接播放）</h2>
+        <span style="font-size:13.5px; color:#1d4ed8; font-weight:700;">1080p 高清 · 普通話語音旁白</span>
+      </div>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="screenshots/01_overview_workflow.png">
+          <source src="PNCC_User_Guide_Walkthrough.mp4" type="video/mp4">
+          您的瀏覽器不支持在線播放，請點擊上方按鈕下載 MP4 教學視頻。
+        </video>
+      </div>
+    </section>
+    
+            <section class="step-card" id="step-01">
+              <div class="step-hdr">
+                <span class="pill">系統總覽</span>
+                <div>
+                  <h2>1. PNCC 主日週報與敬拜 PPT 自動化系統 — 整體流程</h2>
+                  <div class="sub">Overview: Shared Google Drive + Google Colab Workflow (English Google UI)</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/01_overview_workflow.png" alt="PNCC 主日週報與敬拜 PPT 自動化系統 — 整體流程" loading="lazy">
+              </div>
+              <div class="notes">
+        <p><strong>適用人群：</strong>所有獲授權的 PNCC 服事同工。<strong>完全不需要電腦技術或代碼背景</strong>，會用瀏覽器和自己的 Google (Gmail) 賬號即可。本文檔所有按鈕與菜單均以 <strong>Google 英文界面</strong>為準。</p>
+        <ul>
+          <li>📖 <strong>自動查詢繁體中文和合本聖經</strong>並分頁排版；🎵 <strong>自動下載 1080p 高清 MP4</strong> 內嵌 PPT（斷網照常播）並自動平衡音量對齊「三一頌」。</li>
+          <li>🔒 <strong>內置多人並發生成鎖 &amp; <code>cookies.txt</code> 只讀隔離保護</strong>，多人輪值使用不衝突、不寫壞文件！</li>
+        </ul>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-02">
+              <div class="step-hdr">
+                <span class="pill">管理員配置</span>
+                <div>
+                  <h2>2. 管理員一次性共享文件夾與 schedule.xlsx（含 cookies 與並發安全說明）</h2>
+                  <div class="sub">Admin One-Time Setup: Share PNCC_Weekly_Auto, forms, and schedule.xlsx (if stored separately)</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/02_admin_share_folders.png" alt="管理員一次性共享文件夾與 schedule.xlsx（含 cookies 與並發安全說明）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li><strong>僅填表同工</strong>：右鍵 <code>forms</code> → <strong>Share</strong> → 權限設為 <strong>Editor</strong>。</li>
+          <li><strong>負責生成週報/PPT 同工</strong>：共享 <code>PNCC_Weekly_Auto</code> 與 <code>forms</code>（均設為 <strong>Editor</strong>）。</li>
+          <li><strong>關於 <code>schedule.xlsx</code></strong>：若放在 <code>PNCC_Weekly_Auto/</code> 裡面會<strong>自動隨文件夾共享</strong>；若單獨放在別處或為獨立 Google Sheet，<strong>必須額外 Share 給生成同工</strong>（至少 <strong>Viewer</strong>，需修改則 <strong>Editor</strong>）。</li>
+        </ol>
+        <div class="warn"><strong>🔒 不必每人準備 cookies.txt！</strong>只需管理員放一份「教會專用賬號」的 <code>cookies.txt</code> 即可（切勿放個人私人 Gmail cookies）。系統會自動複製到臨時目錄只讀使用，絕不會被多個同工同時寫壞；且系統內置<strong>雲端生成鎖</strong>，防止兩人同時點生成造成覆蓋衝突。</div>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-03">
+              <div class="step-hdr">
+                <span class="pill">步驟 0A（必做一次）</span>
+                <div>
+                  <h2>3. 首次配置：從 Shared with me 添加快捷方式到 My Drive（約 30 秒）</h2>
+                  <div class="sub">One-Time Setup per Assigned User: Shared with me → Organize → Add shortcut to Drive → My Drive</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/03_user_add_shortcut.png" alt="首次配置：從 Shared with me 添加快捷方式到 My Drive（約 30 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li>用<strong>自己的 Google 賬號</strong>登錄 <code>drive.google.com</code>，點左側 <strong>Shared with me</strong>。</li>
+          <li>鼠標右鍵 <strong><code>PNCC_Weekly_Auto</code></strong> → <strong>Organize</strong> → <strong>Add shortcut to Drive</strong> → 選 <strong>All locations → My Drive</strong> → 點 <strong>Add</strong>。</li>
+          <li>對 <strong><code>forms</code></strong>（以及單獨共享的 <code>schedule.xlsx</code>，若有）<strong>重複相同操作</strong>。完全不佔您的個人雲盤空間！</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-04">
+              <div class="step-hdr">
+                <span class="pill">步驟 0B（實例）</span>
+                <div>
+                  <h2>4. 保存到自己 Google Drive 後，如何修改 Colab 目錄設置？</h2>
+                  <div class="sub">Custom Folder Paths: Default (Zero Edits) vs. Subfolder Example + Colab 'Copy path' Trick</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/04_custom_folder_paths.png" alt="保存到自己 Google Drive 後，如何修改 Colab 目錄設置？" loading="lazy">
+              </div>
+              <div class="notes">
+        <ul>
+          <li><strong>情況 A（最推薦）</strong>：把快捷方式直接加在 <strong>My Drive 根目錄</strong> → Colab 第 2 步 4 個路徑<strong>一個字都不用改</strong>！</li>
+          <li><strong>情況 B（放進自定義子文件夾，如 <code>My Drive &gt; Church</code>）</strong>：套用公式 <code>My Drive &gt; A &gt; B</code> ➜ <code>/content/drive/MyDrive/A/B</code>（注意 <code>MyDrive</code> 中間無空格），把第 2 步右側 4 個輸入框加上 <code>Church/</code> 即可；獨立 Google Sheet 總表可直接填 Sheet ID。</li>
+          <li><strong>🔥 零拼錯技巧</strong>：運行第 1 步後，點 Colab 最左側 <strong>📁 Files</strong> → 展開 <code>drive/MyDrive/...</code> → 點文件夾右側 <strong>⋮ → Copy path</strong> 直接粘貼！</li>
+        </ul>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-05">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 1</span>
+                <div>
+                  <h2>5. 生成當週（或整月）4 份預填表單（約 30 – 45 秒）</h2>
+                  <div class="sub">Weekly Step 1 (Best Done Once a Month): Run 1_PNCC_Create_Weekly_Form_Colab.ipynb</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/05_step1_create_forms.png" alt="生成當週（或整月）4 份預填表單（約 30 – 45 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li>雙擊 <strong><code>1_PNCC_Create_Weekly_Form_Colab.ipynb</code></strong>，依次點擊第 <strong>1 → 2 → 3 步</strong> 左側的 <code>▶</code> 運行鍵。</li>
+          <li>建議直接點擊 <strong>「📅 一次建立該月全部主日 (各4份)」</strong>，10 秒建好整月！臨時調班修改 <code>schedule.xlsx</code> 後按黃色 <strong>「🔄 僅同步總表」</strong>，絕不覆蓋同工已填內容。</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-06">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 2</span>
+                <div>
+                  <h2>6. 四組同工各自打開對應表單，只填「淺黃色單元格」（每組 2 – 5 分鐘）</h2>
+                  <div class="sub">Weekly Step 2 (Mon–Fri): Double-Click .xlsx in Google Drive or Click Direct Link in Notebook 2</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/06_step2_fill_four_forms.png" alt="四組同工各自打開對應表單，只填「淺黃色單元格」（每組 2 – 5 分鐘）" loading="lazy">
+              </div>
+              <div class="notes">
+        <p>打開 <code>My Drive &gt; forms &gt; weekly worship forms &gt; &lt;日期&gt;</code>（或直接在 2 號腳本第 3 步點按鈕直達 Google Sheets），只填<strong>淺黃色單元格</strong>，看到 <strong>Saved to Drive</strong> 後關閉標籤頁即自動保存：</p>
+        <ul>
+          <li><strong>1_Worship_Hymns</strong>（領會/敬拜）：讀經章節、詩歌名稱與 YouTube 網址鏈接。</li>
+          <li><strong>2_Sermon_Communion</strong>（講員/牧師）：講道題目與證道經文（講員與聖餐已預填）。</li>
+          <li><strong>3_Announcements_Attendance_Prayer</strong>（報告/行政/財務）：本週報告（條數不限）、出席人數與奉獻。</li>
+          <li><strong>4_Duty_Roster_Fellowships</strong>（總表自動填入）：已 100% 自動預填，臨時調班再改。</li>
+        </ul>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-07">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 3A</span>
+                <div>
+                  <h2>7. 打開生成工具，放心點擊 2 個標準 Google 授權彈窗（約 15 – 30 秒）</h2>
+                  <div class="sub">Weekly Step 3A: Open with Google Colaboratory → 'Run anyway' → 'Connect to Google Drive' → 'Allow'</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/07_step3_open_colab_warnings.png" alt="打開生成工具，放心點擊 2 個標準 Google 授權彈窗（約 15 – 30 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li>雙擊 <strong><code>2_PNCC_Generate_Docs_Colab.ipynb</code></strong>（或右鍵 → <strong>Open with → Google Colaboratory</strong>）。</li>
+          <li>彈出 <em>Warning: This notebook was not authored by Google.</em> → 點 <strong>Run anyway</strong>；彈出 Google Drive 授權 → 點 <strong>Connect to Google Drive</strong> → 選自己賬號 → <strong>Continue → Allow</strong>。</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-08">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 3B</span>
+                <div>
+                  <h2>8. 從上到下依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）</h2>
+                  <div class="sub">Weekly Step 3B: Click Play (▶) on Cells 1, 2, and 3 in Order</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/08_step3_run_cells_1_2_3.png" alt="從上到下依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li><strong>第 1 步（30–50 秒）</strong>：掛載 Drive 與安裝環境，看到 <code>✅ 環境準備完成！</code>。</li>
+          <li><strong>第 2 步（5–15 秒）</strong>：確認路徑無誤後點 <code>▶</code>（彈出授權點 <strong>Allow</strong>）。</li>
+          <li><strong>第 3 步（2 秒）</strong>：展開一站式互動操作面板，默認自動選中本週主日 (⭐)。</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-09">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 3C</span>
+                <div>
+                  <h2>9. 切換表單目錄 · 一鍵打開表單填寫 · 點擊生成並看真實耗時</h2>
+                  <div class="sub">Weekly Step 3C: Switch Forms Folder, Open Forms Directly in Google Sheets & Generate</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/09_step3_check_and_generate.png" alt="切換表單目錄 · 一鍵打開表單填寫 · 點擊生成並看真實耗時" loading="lazy">
+              </div>
+              <div class="notes">
+        <ul>
+          <li><strong>📂 隨時切換表單目錄</strong>：可在面板的「快速選擇」或「表單目錄」直接切換其他 <code>forms</code> 文件夾並掃描。</li>
+          <li><strong>📝 一鍵在線填寫 / 修改</strong>：點擊綠色卡片中對應的 1–4 號表單按鈕，直接在新標籤頁用 <strong>Google Sheets</strong> 編輯，改完關閉標籤頁即可重新生成！</li>
+          <li><strong>⏱️ 真實耗時預估（PNCC Google Drive 實測）</strong>：
+            <ul>
+              <li>🔍 檢查完整度：<strong>2 – 5 秒</strong> &nbsp;|&nbsp; ⚡ 快速審閱版（跳過視頻）：<strong>15 – 30 秒</strong></li>
+              <li>🎬 正式主日版（<strong>本週首次</strong>，3 首新歌＋平衡音量＋打包 ~200 MB）：<strong>約 5 – 10 分鐘</strong>（視網速偶爾可達 12 分鐘）</li>
+              <li>🎬 改錯字後<strong>重新生成正式版</strong>（複用視頻緩存）：<strong>約 1 – 2 分鐘</strong></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="warn"><strong>🚨 運行期間請勿關閉瀏覽器標籤頁！</strong>請務必等到黑框最底部打印綠色的 <code>=== ✅ 生成完成與自動品質審核 ===</code> 才算真正完成。</div>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-10">
+              <div class="step-hdr">
+                <span class="pill">每週步驟 4</span>
+                <div>
+                  <h2>10. 到 output 文件夾下載週報與 PPT（同步約 30 – 60 秒）</h2>
+                  <div class="sub">Weekly Step 4: Right-Click → Download from PNCC_Weekly_Auto/output/</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/10_step4_output_and_download.png" alt="到 output 文件夾下載週報與 PPT（同步約 30 – 60 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li>打開 <code>My Drive &gt; PNCC_Weekly_Auto &gt; output</code>，右鍵 → <strong>Download</strong> 下載本週的 <code>.docx</code> 與 <code>.pptx</code>。</li>
+          <li><strong>⏳ 還沒看到 .pptx？</strong>Colab 打印完成後，200 MB 大文件在 Google Drive 網頁端需約 <strong>30–60 秒</strong>同步，請稍等並按 <code>F5</code> 刷新！</li>
+          <li>現場請用電腦端 <strong>Microsoft PowerPoint</strong> 播放（斷網照常放，勿用網頁版 Google Slides 播 200 MB 視頻）。</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-11">
+              <div class="step-hdr">
+                <span class="pill">速查與排錯</span>
+                <div>
+                  <h2>11. 運行耗時速查表 & 常見問題 10 秒排查（含鎖定與 cookies 排錯）</h2>
+                  <div class="sub">Execution Time Reference Table & Top 4 Troubleshooting Fixes</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/11_timing_and_troubleshooting.png" alt="運行耗時速查表 & 常見問題 10 秒排查（含鎖定與 cookies 排錯）" loading="lazy">
+              </div>
+              <div class="notes">
+        <p>建議將本頁收藏或打印貼在教會音控台，讓每位新輪值同工都能輕鬆上手、安心操作！</p>
+        </div>
+            </section>
+            
+  </main>
+</body>
+</html>
