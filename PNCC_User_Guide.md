@@ -45,7 +45,7 @@
 ![管理員一次性分層共享配置](screenshots/02_admin_share_folders.png)
 
 ### 唯一正本與分層權限（切勿複製到個人賬號！）
-1. **唯一正本原則**：`PNCC_Weekly_Auto`、`forms` 與 `youtube_auth/cookies.txt` 皆**只由教會管理員上傳一份到 PNCC 教會 Google Drive**；所有同工一律透過 **`Add shortcut to Drive`（捷徑）** 存取，切勿複製獨立副本到個人賬號。
+1. **唯一正本原則**：`PNCC_Weekly_Auto`、`forms` 與獨立受限資料夾 `PNCC_YouTube_Auth` 皆**只由教會管理員上傳一份到 PNCC 教會 Google Drive 根目錄**；所有同工一律透過 **`Add shortcut to Drive`（捷徑）** 存取，切勿複製獨立副本到個人賬號。
 2. **僅需填寫表單的四組同工**：
    - 右鍵點擊 `forms` 文件夾 → **`Share`** → 權限選 **`Editor`**。
 3. **負責生成週報與 PPT 的授權同工**：
@@ -53,8 +53,8 @@
 4. **📊 關於即時服事總表（受限文件，不需共享給所有人！）**：
    - 總表維持在原本私密位置，由 Colab 透過 Google Drive File ID（`1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D`）即時讀取，不再在 `PNCC_Weekly_Auto/` 裡放靜態 `schedule.xlsx` 副本。
    - **僅需授予步驟 1 建表同工 `Viewer` 權限**；步驟 2 / 步驟 3 的同工即使沒有總表權限，系統也會自動靜默略過、直接使用 4 份分工表單內容。
-5. **🔒 關於 `youtube_auth/`（含 `cookies.txt` 與 YouTube OAuth 憑證）與多人並發安全**：
-   - `cookies.txt` 統一保留在 PNCC 教會雲盤受限目錄 `PNCC_Weekly_Auto/youtube_auth/cookies.txt`（或填 PNCC Drive File ID，執行時僅暫存於 Colab `/tmp`，絕不複製到個人帳號），僅共享給授權影音／直播同工。
+5. **🔒 關於獨立頂層目錄 `PNCC_YouTube_Auth/`（含 `cookies.txt`、YouTube 憑證與 OBS 密鑰）**：
+   - **絕不放在 `PNCC_Weekly_Auto/` 裡面！** 獨立放在 PNCC My Drive 頂層，這樣分享 `PNCC_Weekly_Auto` 給週報／PPT 同工時，完全不會向下繼承外洩任何密鑰或 `cookies.txt`；只需單獨把 `PNCC_YouTube_Auth` 共享給 2–3 位授權影音／直播同工。
    - 系統內置 **🛡️ 全腳本啟動前權限預檢**、**🔒 雲端生成鎖** 與 **原子寫入保護**：缺權限會立刻鎖定按鈕並顯示具體處理步驟，絕不寫壞已填表格！
 
 ---
@@ -181,7 +181,7 @@
 
 ![3 號腳本自動建 YouTube 直播與全腳本權限預檢](screenshots/12_step6_youtube_live_and_preflight.png)
 
-- **YouTube 直播一鍵建立（`3_PNCC_Create_YouTube_Live_Colab.ipynb`）**：授權影音同工透過受限的 `youtube_auth/` 共享憑證管理同一個教會頻道，自動讀取本週講員／講題／經文、複用上週 OBS 推流金鑰，並自動把直播鏈接帶入微信／LINE 週報文案。
+- **YouTube 直播一鍵建立（`3_PNCC_Create_YouTube_Live_Colab.ipynb`）**：授權影音同工透過獨立受限的 `PNCC_YouTube_Auth/` 共享憑證管理同一個教會頻道，自動讀取本週講員／講題／經文、可選複用或每週換新 OBS 推流金鑰並自動記錄於 `PNCC_YouTube_Auth/`，同時支援同日重複執行時「原地更新」或「刪除舊排程重建」。
 - **全腳本啟動前權限預檢**：1、2、3 號腳本在第 2 步都會顯示彩色權限預檢卡片——缺必備權限立刻鎖定按鈕並給出處理步驟；忘了加 `forms` 捷徑時不再偷偷在個人 Drive 新建空資料夾。
 - **防破壞已填表單**：1 號腳本同步或覆寫前自動備份至 `_backups/` 並使用原子寫入；若誤勾「強制覆寫」且表格已有同工填好的講題／詩歌／報告，系統自動攔截並要求二次確認！
 
@@ -195,4 +195,4 @@
 2. **`output/` 裡只有 `.docx`、沒看到 `.pptx`**：確認 Colab 已打印 `✅ 生成完成`，等 **30–60 秒**後按 `F5` 刷新 Google Drive 頁面。
 3. **讀經經文報錯**：確認格式為 `書卷名 章:節-節`（例如 `路加福音 10:25-37` 或整章 `詩篇 103`），多段經文用分號 `;` 隔開。
 4. **顯示「🔒 系統鎖定中」**：表示另一位同工正在生成，請等對方完成再重試（若對方中途關閉頁面，15 分鐘自動解鎖，或確認沒人在跑後勾選「🔓 強制解除殘留鎖定」）。
-5. **YouTube 提示 `Sign in to confirm you're not a bot`**：請管理員更新 PNCC 雲端 `PNCC_Weekly_Auto/youtube_auth/cookies.txt`（無需複製到個人帳號），或把該首詩歌 `.mp4` 改名為歌名（如 `敬拜主.mp4`）拖進 `video_cache/` 再點生成即可！
+5. **YouTube 提示 `Sign in to confirm you're not a bot`**：請管理員更新 PNCC 獨立受限目錄 `My Drive/PNCC_YouTube_Auth/cookies.txt`（無需複製到個人帳號），或把該首詩歌 `.mp4` 改名為歌名（如 `敬拜主.mp4`）拖進 `video_cache/` 再點生成即可！

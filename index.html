@@ -233,9 +233,9 @@
               </div>
               <div class="notes">
         <ol>
-          <li><strong>唯一正本原則</strong>：<code>PNCC_Weekly_Auto</code>、<code>forms</code> 與 <code>youtube_auth/cookies.txt</code> 皆只保留在 <strong>PNCC 教會 Google Drive</strong> 唯一一份，所有同工一律用 <strong>Add shortcut to Drive（捷徑）</strong>，切勿複製到個人賬號！</li>
+          <li><strong>唯一正本原則</strong>：<code>PNCC_Weekly_Auto</code>、<code>forms</code> 與獨立受限資料夾 <code>PNCC_YouTube_Auth</code> 皆只保留在 <strong>PNCC 教會 Google Drive</strong> 根目錄唯一一份，所有同工一律用 <strong>Add shortcut to Drive（捷徑）</strong>，切勿複製到個人賬號！</li>
           <li><strong>即時服事總表不對外公開</strong>：維持在原私密位置，由 Colab 透過 Google Drive File ID（<code>1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D</code>）即時讀取，只需授予步驟 1 建表同工 <strong>Viewer</strong> 權限；步驟 2/3 無權限時自動靜默略過。</li>
-          <li><strong><code>youtube_auth/</code>（含 <code>cookies.txt</code> 與 YouTube 憑證）</strong>：僅共享給授權的影音／直播同工；<code>website_sync/</code> 僅開放寫入權限給負責網站發布的同工。</li>
+          <li><strong>獨立頂層 <code>PNCC_YouTube_Auth/</code>（含 YouTube 憑證、<code>cookies.txt</code> 與 OBS 密鑰）</strong>：<strong>完全獨立於 <code>PNCC_Weekly_Auto/</code> 之外</strong>，確保分享 <code>PNCC_Weekly_Auto</code> 時絕不繼承外洩密鑰；僅單獨共享給 2–3 位授權影音／直播同工。</li>
         </ol>
         <div class="warn"><strong>🛡️ 全腳本內置權限預檢 &amp; 雲端生成鎖：</strong>任何腳本啟動前都會先檢查權限，缺權限立即鎖定按鈕並顯示具體處理步驟，絕不在自動更新過程中寫壞已填表格！</div>
         </div>
