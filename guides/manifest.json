@@ -1,0 +1,57 @@
+{
+  "guide_forms": {
+    "icon": "📝",
+    "title": "填表同工速成指南（領會／講員／報告／執事）",
+    "short_title": "填表同工指南",
+    "audience": "僅負責填寫本週 4 份 Excel 分工表單的同工（完全不需開 Colab 或看程式碼）",
+    "duration_sec": 61.0,
+    "duration_label": "1 分 01 秒",
+    "html_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.html",
+    "pdf_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.pdf",
+    "mp4_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.mp4"
+  },
+  "guide_schedule_prep": {
+    "icon": "📅",
+    "title": "排班／建表同工指南（1 號腳本）",
+    "short_title": "建表同工指南",
+    "audience": "負責每月初或每週初從私密服事總表建立／同步 4 份分工表單的同工",
+    "duration_sec": 93.2,
+    "duration_label": "1 分 33 秒",
+    "html_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.html",
+    "pdf_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.pdf",
+    "mp4_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.mp4"
+  },
+  "guide_docs_ppt": {
+    "icon": "🎬",
+    "title": "週報／PPT／社群／網站生成同工指南（2 號腳本）",
+    "short_title": "週報/PPT 生成指南",
+    "audience": "負責產出主日週報 (.docx)、敬拜投影片 (.pptx)、個人微信／LINE 文案與教會網站文字的同工",
+    "duration_sec": 250.3,
+    "duration_label": "4 分 10 秒",
+    "html_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.html",
+    "pdf_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.pdf",
+    "mp4_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.mp4"
+  },
+  "guide_youtube_live": {
+    "icon": "🔴",
+    "title": "影音同工 YouTube 直播指南（3 號腳本）",
+    "short_title": "YouTube 直播指南",
+    "audience": "獲授權獨立目錄 PNCC_YouTube_Auth/ 的 2–3 位影音／直播同工",
+    "duration_sec": 87.9,
+    "duration_label": "1 分 28 秒",
+    "html_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.html",
+    "pdf_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.pdf",
+    "mp4_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.mp4"
+  },
+  "guide_admin": {
+    "icon": "🛡️",
+    "title": "管理員與核心多權限同工專屬操作指南（0 號總控台）",
+    "short_title": "管理員專屬指南",
+    "audience": "PNCC 擁有者、系統管理員，以及身兼排班／生成／直播的多權限核心同工",
+    "duration_sec": 172.8,
+    "duration_label": "2 分 53 秒",
+    "html_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.html",
+    "pdf_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.pdf",
+    "mp4_url": "https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.mp4"
+  }
+}

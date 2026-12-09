@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週報／PPT／社群／網站生成同工指南（2 號腳本） — PNCC</title>
+<style>
+  body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 48px; }
+  .nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; }
+  .hero { background:linear-gradient(135deg,#0f172a,#2563eb); color:#fff; border-radius:16px; padding:24px 28px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:26px; }
+  .hero p { margin:0 0 14px; opacity:0.92; font-size:15px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:10px; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn-pdf { background:#fff; color:#0f172a; }
+  .btn-vid { background:#f59e0b; color:#fff; }
+  .btn-home { background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.4); }
+  .video-box { background:#0f172a; border-radius:14px; padding:12px; margin-bottom:20px; }
+  .video-box video { width:100%; border-radius:8px; display:block; }
+  .checklist { background:#fff; border-left:6px solid #2563eb; border-radius:12px; padding:16px 22px; margin-bottom:20px; box-shadow:0 4px 14px rgba(15,23,42,0.06); }
+  .checklist h2 { margin:0 0 8px; font-size:19px; color:#2563eb; }
+  .checklist ul { margin:0; padding-left:20px; }
+  .checklist li { margin:6px 0; font-size:15px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; margin-bottom:18px; box-shadow:0 4px 12px rgba(15,23,42,0.05); }
+  .card h2 { margin:0 0 12px; font-size:18px; color:#1e293b; }
+  .card img { width:100%; border-radius:8px; border:1px solid #cbd5e1; display:block; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:0.92em; }
+  @media print { .nav, .video-box, .btn-row { display:none; } .card { page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="../index.html" style="text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#e2e8f0;color:#0f172a;">🏠 全部總指南</a>
+    <a href='guide_forms.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📝 填表同工指南</a><a href='guide_schedule_prep.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📅 建表同工指南</a><a href='guide_docs_ppt.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#1e3a8a;color:#fff;'>🎬 週報/PPT 生成指南</a><a href='guide_youtube_live.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🔴 YouTube 直播指南</a><a href='guide_admin.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🛡️ 管理員專屬指南</a>
+  </div>
+  <div class="hero">
+    <h1>🎬 週報／PPT／社群／網站生成同工指南（2 號腳本）</h1>
+    <p>適用對象：負責產出主日週報 (.docx)、敬拜投影片 (.pptx)、個人微信／LINE 文案與教會網站文字的同工</p>
+    <div class="btn-row">
+      <a class="btn btn-vid" href="guide_docs_ppt.mp4" download>🎬 下載本角色教學短片（4 分 10 秒）</a>
+      <a class="btn btn-pdf" href="guide_docs_ppt.pdf" download>📕 下載本角色 PDF 手冊</a>
+      <a class="btn btn-home" href="../index.html">📖 查看完整 13 頁總指南</a>
+    </div>
+  </div>
+  <div class="video-box">
+    <video controls preload="metadata" poster="../screenshots/03_user_add_shortcut.png">
+      <source src="guide_docs_ppt.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="checklist">
+    <h2>✅ 本角色重點速查</h2>
+    <ul><li><code>PNCC_Weekly_Auto/</code> 設有唯讀保護（僅 <code>output/</code> 與 <code>video_cache/</code> 可寫），放心點擊不怕誤刪模板！</li><li>5 個任務各自獨立：表單 2 齊全即可先產網站文字；報告＋詩歌名稱齊全即可先產 Word 週報與個人微信文案（免等 YouTube 連結！）。</li><li>正式版 PPT（含 3 首 1080p 離線 MP4）首次約 5–10 分鐘，重跑改錯字只需 1–2 分鐘；所有覆蓋前舊版自動備份於 <code>output/_history/</code>。</li><li>產生個人微信／LINE 文案後可點 <strong>「📋 一鍵複製」</strong>，在手機瀏覽器還可點 <strong>「📤 手機系統分享」</strong> 直接叫出微信／LINE 選群！</li></ul>
+  </div>
+  <section class='card'><h2>1. 首次配置（30 秒）：將 PNCC_Weekly_Auto 與 forms 新增捷徑至 My Drive</h2><img src='../screenshots/03_user_add_shortcut.png' alt='首次配置（30 秒）：將 PNCC_Weekly_Auto 與 forms 新增捷徑至 My Drive'></section><section class='card'><h2>2. 打開 2 號腳本與 2 個標準 Google 授權彈窗</h2><img src='../screenshots/07_step3_open_colab_warnings.png' alt='打開 2 號腳本與 2 個標準 Google 授權彈窗'></section><section class='card'><h2>3. 無代碼清爽介面：依序點第 1→2→3 步播放鍵</h2><img src='../screenshots/08_step3_run_cells_1_2_3.png' alt='無代碼清爽介面：依序點第 1→2→3 步播放鍵'></section><section class='card'><h2>4. 5 個獨立任務按鈕：條件齊全即亮燈解鎖，免等其他組＋演練草稿模式</h2><img src='../screenshots/09_step3_check_and_generate.png' alt='5 個獨立任務按鈕：條件齊全即亮燈解鎖，免等其他組＋演練草稿模式'></section><section class='card'><h2>5. 到 output/ 下載週報與 200 MB 離線 PPT、個人微信一鍵複製與改錯字重跑</h2><img src='../screenshots/10_step4_output_and_download.png' alt='到 output/ 下載週報與 200 MB 離線 PPT、個人微信一鍵複製與改錯字重跑'></section><section class='card'><h2>6. 教會網站主頁＋崇拜頁：自動查好繁體經文，複製貼上確認後手動發布</h2><img src='../screenshots/11_step5_website_draft_publish.png' alt='教會網站主頁＋崇拜頁：自動查好繁體經文，複製貼上確認後手動發布'></section><section class='card'><h2>7. 真實耗時速查表與常見問題 10 秒排查</h2><img src='../screenshots/13_timing_and_troubleshooting.png' alt='真實耗時速查表與常見問題 10 秒排查'></section>
+</div>
+</body>
+</html>

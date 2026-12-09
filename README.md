@@ -1,6 +1,16 @@
-> 🌐 **推薦直接打開在線圖文＋視頻教學網頁（手機 / 微信 / 電腦免登錄即看）：** [https://zigzagyc.github.io/pncc-weekly-guide/](https://zigzagyc.github.io/pncc-weekly-guide/)
-> 📕 **直接下載 13 頁高清 PDF 手冊：** [PNCC_User_Guide.pdf](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide.pdf)
-> 🎬 **直接觀看 / 下載 7 分 48 秒普通話教學視頻：** [PNCC_User_Guide_Walkthrough.mp4](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide_Walkthrough.mp4)
+> 🌐 **全部角色指南總入口（手機／個人微信／電腦免登錄即看）：** [https://zigzagyc.github.io/pncc-weekly-guide/](https://zigzagyc.github.io/pncc-weekly-guide/)
+> 📕 **下載完整 13 頁高清 PDF 手冊：** [PNCC_User_Guide.pdf](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide.pdf)
+> 🎬 **觀看 / 下載 8 分 07 秒完整普通話教學視頻：** [PNCC_User_Guide_Walkthrough.mp4](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide_Walkthrough.mp4)
+
+### 🎯 按角色快速選擇專屬指南與短片（不用看整本，1–4 分鐘快速上手！）
+
+| 角色 | 在線圖文＋短片 | 專屬普通話短片 | 專屬 PDF |
+| :--- | :---: | :---: | :---: |
+| 📝 **填表同工**（領會／講員／報告／執事） | [開啟](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.html) | [1 分 01 秒 MP4](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.mp4) | [PDF](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_forms.pdf) |
+| 📅 **排班／建表同工**（1 號腳本） | [開啟](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.html) | [1 分 33 秒 MP4](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.mp4) | [PDF](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_schedule_prep.pdf) |
+| 🎬 **週報／PPT／社群／網站生成**（2 號腳本） | [開啟](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.html) | [4 分 10 秒 MP4](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.mp4) | [PDF](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_docs_ppt.pdf) |
+| 🔴 **影音 YouTube 直播同工**（3 號腳本） | [開啟](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.html) | [1 分 28 秒 MP4](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.mp4) | [PDF](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_youtube_live.pdf) |
+| 🛡️ **管理員與多角色總控台**（0 號 5 分頁總控台） | [開啟](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.html) | [2 分 53 秒 MP4](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.mp4) | [PDF](https://zigzagyc.github.io/pncc-weekly-guide/guides/guide_admin.pdf) |
 
 ---
 
@@ -22,7 +32,8 @@
 - 🎵 **自動下載 1080p 高清 MP4 詩歌視頻**並內嵌進 PPT（教會現場斷網也能流暢播放）
 - 🔊 **自動平衡所有詩歌音量**對齊「三一頌」（音控台同工不用每首歌反覆調音量）
 - 🈷️ **100% 自動轉繁體中文**（表單裡填簡體中文也會自動轉成正體繁體）
-- 🔒 **內置多人並發鎖保護 & 歷史版本備份 (`_revisions/`)**：多人同時操作不會寫壞文件，改錯別字重跑也不怕覆蓋舊檔
+- 🔒 **內置多人並發鎖保護 & 歷史版本備份 (`output/_history/`)**：多人同時操作不會寫壞文件，所有正式輸出覆蓋前自動備份至 `_history/`，改錯別字重跑也能一鍵還原；並支援 `PNCC_Weekly_Auto/` 唯讀保護 (Viewer) 防止誤刪模板或程式碼
+- 🎛️ **多角色一體化總控台 (`PNCC_Admin/0_PNCC_All_In_One_Colab.ipynb`)**：給多權限核心同工與管理員 1 個分頁搞定建表＋生成＋YouTube 直播＋同工權限矩陣與歡迎信＋歷史文件清理／歸檔／轉移！
 - ☁️ **支持每位授權同工用「自己的 Google 賬號」在線操作**，無需共用教會賬號密碼！
 
 ---
@@ -50,18 +61,18 @@
 
 ![管理員一次性分層共享配置](screenshots/02_admin_share_folders.png)
 
-### 唯一正本與分層權限（切勿複製到個人賬號！）
-1. **唯一正本原則**：`PNCC_Weekly_Auto`、`forms` 與獨立受限資料夾 `PNCC_YouTube_Auth` 皆**只由教會管理員上傳一份到 PNCC 教會 Google Drive 根目錄**；所有同工一律透過 **`Add shortcut to Drive`（捷徑）** 存取，切勿複製獨立副本到個人賬號。
-2. **僅需填寫表單的四組同工**：
-   - 右鍵點擊 `forms` 文件夾 → **`Share`** → 權限選 **`Editor`**。
-3. **負責生成週報與 PPT 的授權同工**：
-   - 共享 **`PNCC_Weekly_Auto`** 與 **`forms`**（均為 **`Editor`**）。
-4. **📊 關於即時服事總表（受限文件，不需共享給所有人！）**：
-   - 總表維持在原本私密位置，由 Colab 透過 Google Drive File ID（`1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D`）即時讀取，不再在 `PNCC_Weekly_Auto/` 裡放靜態 `schedule.xlsx` 副本。
-   - **僅需授予步驟 1 建表同工 `Viewer` 權限**；步驟 2 / 步驟 3 的同工即使沒有總表權限，系統也會自動靜默略過、直接使用 4 份分工表單內容。
-5. **🔒 關於獨立頂層目錄 `PNCC_YouTube_Auth/`（含 `cookies.txt`、YouTube 憑證與 OBS 密鑰）**：
-   - **絕不放在 `PNCC_Weekly_Auto/` 裡面！** 獨立放在 PNCC My Drive 頂層，這樣分享 `PNCC_Weekly_Auto` 給週報／PPT 同工時，完全不會向下繼承外洩任何密鑰或 `cookies.txt`；只需單獨把 `PNCC_YouTube_Auth` 共享給 2–3 位授權影音／直播同工。
-   - 系統內置 **🛡️ 全腳本啟動前權限預檢**、**🔒 雲端生成鎖** 與 **原子寫入保護**：缺權限會立刻鎖定按鈕並顯示具體處理步驟，絕不寫壞已填表格！
+### 唯一正本與 4 大分層權限（最小權限・防誤刪・零密鑰外洩！）
+1. **唯一正本原則**：`PNCC_Weekly_Auto`、`forms`、`PNCC_YouTube_Auth` 與 `PNCC_Admin` 皆**只由教會管理員上傳一份到 PNCC 教會 Google Drive 根目錄**；所有同工一律透過 **`Add shortcut to Drive`（捷徑）** 存取，切勿複製獨立副本到個人賬號。
+2. **📝 純填表同工（敬拜／講員／報告／執事）**：
+   - **只分享 `forms`（`Editor`）**。完全看不到任何 Colab 腳本，100% 不會誤觸程式或模板。
+3. **🎬 週報／PPT／文案生成同工（推薦防誤刪配置！）**：
+   - 共享 **`forms`（`Editor`）** ＋ **`PNCC_Weekly_Auto`（設為 `Viewer` 唯讀！）**，並僅單獨把裡面的 **`PNCC_Weekly_Auto/output`** 與 **`PNCC_Weekly_Auto/video_cache`** 升級為 **`Editor`**。
+   - 裡面只留 **`2_PNCC_Generate_Docs_Colab.ipynb`** 這一個腳本，同工可正常執行與輸出，但**絕無法誤刪或改壞模板、程式碼與腳本**！
+4. **🔴 影音／YouTube 直播同工（受限 2–3 位）**：
+   - 額外共享獨立頂層 **`PNCC_YouTube_Auth/`（`Editor`）**（內含 **`3_PNCC_Create_YouTube_Live_Colab.ipynb`**、OAuth 憑證、`cookies.txt` 與 OBS 推流密鑰）。**絕不放在 `PNCC_Weekly_Auto/` 裡面**，徹底隔絕向下繼承外洩風險！
+5. **🛡️ 排班／核心多權限管理員（受限 1–2 位）**：
+   - 額外共享獨立頂層 **`PNCC_Admin/`**（內含 **`0_PNCC_All_In_One_Colab.ipynb`（5 分頁一體化總控台）** 與 **`1_PNCC_Create_Weekly_Form_Colab.ipynb`**），並單獨授予私密服事總表（ID：`1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D`）**`Viewer`** 權限。
+   - **一鍵權限與歡迎信管理**：PNCC／管理員可直接打開 `0_PNCC_All_In_One_Colab.ipynb` **分頁 4（🛡️ 管理員權限台）**，查看全域權限矩陣、偵測安全異常、按同工 Google Email 一鍵分配／調整／回收權限並自動寄出歡迎信與本手冊連結，還可在 **分頁 5（🗂️ 歷史與歸檔台）** 一鍵清空舊歷史檔（只留最終正式版）、壓縮歸檔、還原舊版或轉移檔案！
 
 ---
 
@@ -81,10 +92,10 @@
 
 ![保存到自己 Google Drive 後如何修改 Colab 目錄設置](screenshots/04_custom_folder_paths.png)
 
-### 情況一（最省事，推薦！）：直接加在 `My Drive` 最外層根目錄
-如果您的 `My Drive` 最外層能直接看到 `PNCC_Weekly_Auto` 和 `forms`，**1 號與 2 號腳本第 2 步的全部路徑一個字都不用改**，保持默認值直接運行即可！
+### 情況一（最省事，推薦！）：直接加在 `My Drive` 根目錄**或任意個人第一層子資料夾（如 `My Drive > Church`）**
+✨ **已升級自動路徑探測！** 不論您把捷徑放在 `My Drive` 根目錄，還是整齊收進自己新建的一個個人子資料夾（例如 `My Drive > Church` 或 `My Drive > PNCC事工`），**全部腳本在第 2 步都會自動掃描偵測，完全不必手動修改路徑參數！**
 
-### 情況二（常見實例）：把共享文件夾整理進了自己的子文件夾（例如 `My Drive > Church`）
+### 情況二（進階自訂）：若放在更深層的子資料夾，如何手動修改 Colab 目錄設置？
 **路徑轉換萬能公式：**
 > Google Drive 看到的路徑：`My Drive > 文件夾A > 文件夾B`  
 > 對應 Colab 填寫的路徑：`/content/drive/MyDrive/文件夾A/文件夾B`  
@@ -111,9 +122,9 @@
 
 ![生成當週或整月 4 份預填分工表單](screenshots/05_step1_create_forms.png)
 
-1. 打開 **`My Drive > PNCC_Weekly_Auto`**，雙擊 **`1_PNCC_Create_Weekly_Form_Colab.ipynb`**（或右鍵 → **`Open with` → `Google Colaboratory`**）。
+1. 打開 **`My Drive > PNCC_Admin`**，雙擊 **`1_PNCC_Create_Weekly_Form_Colab.ipynb`**（或多權限核心同工直接點瀏覽器書籤開啟 **`0_PNCC_All_In_One_Colab.ipynb`**）。
 2. 從上到下依次點擊第 **1 步 → 第 2 步 → 第 3 步** 的 **`▶`** 運行按鈕。
-3. 在第 3 步建議直接點擊 **「📅 一次建立該月全部主日 (各4份)」**（10 秒建好整月！）。若總表臨時調班，更新 `schedule.xlsx` 後點擊黃色 **「🔄 僅同步總表」**，不會覆蓋已填內容！
+3. 在第 3 步建議直接點擊 **「🗓️ 一次預建未來 4 週表單」** 或 **「📅 一次建立該月全部主日 (各4份)」**（10 秒建好整月！）。若總表臨時調班，更新雲端即時總表後點擊黃色 **「🔄 僅同步總表」**，不會覆蓋已填內容！
 
 ---
 
@@ -170,7 +181,7 @@
 1. 打開 **`My Drive > PNCC_Weekly_Auto > output`**，下載本週的 `NTW2026_xx_xx.docx`（~700 KB）與 `新城教會主日敬拜 2026-xx-xx.pptx`（~180–220 MB）。
 2. **⏳ 還沒看到 `.pptx`？** Colab 打印 `✅ 生成完成` 後，Google Drive 網頁端需約 **30–60 秒**完成 200 MB 大文件同步，請稍等並按 `F5` / `⌘R` 刷新！
 3. **教會現場播放**：右鍵 → **`Download`** 下載到電腦，用電腦端 **Microsoft PowerPoint** 打開播放（斷網照常放，勿用網頁版 Google Slides 播 200 MB 視頻）。
-4. **改錯字重跑**：直接在 Colab 第 3 步點對應表單按鈕在線改好 → 再點一次 **`🎬 生成正式主日版`** → 約 **1–2 分鐘**出新版，舊版自動歸檔在 `_revisions/`！
+4. **改錯字重跑與歷史清理**：直接在 Colab 第 3 步點對應表單按鈕在線改好 → 再點一次 **`🎬 生成正式主日版`** → 約 **1–2 分鐘**出新版，舊版自動備份在 **`output/_history/`**；生成個人微信／LINE 文案後還可點 **「📋 一鍵複製」** 或手機上的 **「📤 手機系統分享」** 直接叫出微信／LINE 貼群！日後想釋放雲端空間，可到 `0_PNCC_All_In_One_Colab.ipynb` **分頁 5（🗂️ 歷史與歸檔台）** 一鍵清空歷史舊版（嚴格保留所有最終正式版）。
 
 ---
 
@@ -187,9 +198,9 @@
 
 ![3 號腳本自動建 YouTube 直播與全腳本權限預檢](screenshots/12_step6_youtube_live_and_preflight.png)
 
-- **YouTube 直播一鍵建立（`3_PNCC_Create_YouTube_Live_Colab.ipynb`）**：授權影音同工透過獨立受限的 `PNCC_YouTube_Auth/` 共享憑證管理同一個教會頻道，自動讀取本週講員／講題／經文、可選複用或每週換新 OBS 推流金鑰並自動記錄於 `PNCC_YouTube_Auth/`，同時支援同日重複執行時「原地更新」或「刪除舊排程重建」。
-- **全腳本啟動前權限預檢**：1、2、3 號腳本在第 2 步都會顯示彩色權限預檢卡片——缺必備權限立刻鎖定按鈕並給出處理步驟；忘了加 `forms` 捷徑時不再偷偷在個人 Drive 新建空資料夾。
-- **防破壞已填表單**：1 號腳本同步或覆寫前自動備份至 `_backups/` 並使用原子寫入；若誤勾「強制覆寫」且表格已有同工填好的講題／詩歌／報告，系統自動攔截並要求二次確認！
+- **YouTube 直播一鍵建立（`PNCC_YouTube_Auth/3_PNCC_Create_YouTube_Live_Colab.ipynb`）**：授權影音同工透過獨立受限的 `PNCC_YouTube_Auth/` 共享憑證管理同一個教會頻道，自動讀取本週講員／講題／經文、可選複用或每週換新 OBS 推流金鑰並自動記錄於 `PNCC_YouTube_Auth/`，同時支援同日重複執行時「原地更新」或「刪除舊排程重建」。
+- **🎛️ 多角色一體化總控台（`PNCC_Admin/0_PNCC_All_In_One_Colab.ipynb`）**：專為多權限核心同工與管理員設計——1 個分頁、1 次掛載即可自動依權限解鎖 **① 建表與同步（含未來 4 週）＋ ② 週報/PPT/文案（含一鍵全跑）＋ ③ YouTube 直播 ＋ ④ 管理員同工權限與歡迎信控制台（Google Email 自動寄信、個人微信一鍵複製並預留 LINE／Webhook 擴充）＋ ⑤ 歷史與歸檔控制台（清空歷史只留最終版、刪除、ZIP 歸檔、還原、轉移）**！
+- **全腳本啟動前權限預檢與防破壞保護**：全部腳本在第 2 步都會自動探測捷徑並顯示彩色預檢卡片——缺必備權限立刻鎖定按鈕；若偵測到舊版 `PNCC_Weekly_Auto/youtube_auth` 殘留也會主動發出紅色安全警示；表單覆寫前自動備份至 `_backups/` 並使用原子寫入，絕不寫壞已填內容！
 
 ---
 

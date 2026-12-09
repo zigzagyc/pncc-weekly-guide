@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影音同工 YouTube 直播指南（3 號腳本） — PNCC</title>
+<style>
+  body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 48px; }
+  .nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; }
+  .hero { background:linear-gradient(135deg,#0f172a,#dc2626); color:#fff; border-radius:16px; padding:24px 28px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:26px; }
+  .hero p { margin:0 0 14px; opacity:0.92; font-size:15px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:10px; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn-pdf { background:#fff; color:#0f172a; }
+  .btn-vid { background:#f59e0b; color:#fff; }
+  .btn-home { background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.4); }
+  .video-box { background:#0f172a; border-radius:14px; padding:12px; margin-bottom:20px; }
+  .video-box video { width:100%; border-radius:8px; display:block; }
+  .checklist { background:#fff; border-left:6px solid #dc2626; border-radius:12px; padding:16px 22px; margin-bottom:20px; box-shadow:0 4px 14px rgba(15,23,42,0.06); }
+  .checklist h2 { margin:0 0 8px; font-size:19px; color:#dc2626; }
+  .checklist ul { margin:0; padding-left:20px; }
+  .checklist li { margin:6px 0; font-size:15px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; margin-bottom:18px; box-shadow:0 4px 12px rgba(15,23,42,0.05); }
+  .card h2 { margin:0 0 12px; font-size:18px; color:#1e293b; }
+  .card img { width:100%; border-radius:8px; border:1px solid #cbd5e1; display:block; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:0.92em; }
+  @media print { .nav, .video-box, .btn-row { display:none; } .card { page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="../index.html" style="text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#e2e8f0;color:#0f172a;">🏠 全部總指南</a>
+    <a href='guide_forms.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📝 填表同工指南</a><a href='guide_schedule_prep.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📅 建表同工指南</a><a href='guide_docs_ppt.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🎬 週報/PPT 生成指南</a><a href='guide_youtube_live.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#1e3a8a;color:#fff;'>🔴 YouTube 直播指南</a><a href='guide_admin.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🛡️ 管理員專屬指南</a>
+  </div>
+  <div class="hero">
+    <h1>🔴 影音同工 YouTube 直播指南（3 號腳本）</h1>
+    <p>適用對象：獲授權獨立目錄 PNCC_YouTube_Auth/ 的 2–3 位影音／直播同工</p>
+    <div class="btn-row">
+      <a class="btn btn-vid" href="guide_youtube_live.mp4" download>🎬 下載本角色教學短片（1 分 28 秒）</a>
+      <a class="btn btn-pdf" href="guide_youtube_live.pdf" download>📕 下載本角色 PDF 手冊</a>
+      <a class="btn btn-home" href="../index.html">📖 查看完整 13 頁總指南</a>
+    </div>
+  </div>
+  <div class="video-box">
+    <video controls preload="metadata" poster="../screenshots/03_user_add_shortcut.png">
+      <source src="guide_youtube_live.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="checklist">
+    <h2>✅ 本角色重點速查</h2>
+    <ul><li><code>PNCC_YouTube_Auth/</code> 獨立於共享目錄之外，內含 <code>3_PNCC_Create_YouTube_Live_Colab.ipynb</code>、OAuth 憑證、<code>cookies.txt</code> 與每週 OBS 密鑰記錄。</li><li>自動讀取本週表單的日期 (2:30 PM ET)、講員、講題與經文，可選「♻️ 複用上週同款 OBS 密鑰」或「🔑 每週全新獨立密鑰」。</li><li>同日重複執行時預設攔截提醒，可選「✏️ 原地更新舊場次」保留同一網址不浪費免費配額，且絕不刪除已開播／已結束場次。</li><li>自動更新主頁未訂閱預告片 #1，並附一鍵連結前往 YouTube Studio 5 秒切換已訂閱者精選位 #2。</li></ul>
+  </div>
+  <section class='card'><h2>1. 首次配置：從 Shared with me 加入 PNCC_Weekly_Auto、forms 與 PNCC_YouTube_Auth 捷徑</h2><img src='../screenshots/03_user_add_shortcut.png' alt='首次配置：從 Shared with me 加入 PNCC_Weekly_Auto、forms 與 PNCC_YouTube_Auth 捷徑'></section><section class='card'><h2>2. 3 號腳本一鍵建直播、OBS 推流密鑰模式、重複執行防呆與主頁精選位</h2><img src='../screenshots/12_step6_youtube_live_and_preflight.png' alt='3 號腳本一鍵建直播、OBS 推流密鑰模式、重複執行防呆與主頁精選位'></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理員與核心多權限同工專屬操作指南（0 號總控台） — PNCC</title>
+<style>
+  body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 48px; }
+  .nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; }
+  .hero { background:linear-gradient(135deg,#0f172a,#7c3aed); color:#fff; border-radius:16px; padding:24px 28px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:26px; }
+  .hero p { margin:0 0 14px; opacity:0.92; font-size:15px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:10px; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn-pdf { background:#fff; color:#0f172a; }
+  .btn-vid { background:#f59e0b; color:#fff; }
+  .btn-home { background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.4); }
+  .video-box { background:#0f172a; border-radius:14px; padding:12px; margin-bottom:20px; }
+  .video-box video { width:100%; border-radius:8px; display:block; }
+  .checklist { background:#fff; border-left:6px solid #7c3aed; border-radius:12px; padding:16px 22px; margin-bottom:20px; box-shadow:0 4px 14px rgba(15,23,42,0.06); }
+  .checklist h2 { margin:0 0 8px; font-size:19px; color:#7c3aed; }
+  .checklist ul { margin:0; padding-left:20px; }
+  .checklist li { margin:6px 0; font-size:15px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; margin-bottom:18px; box-shadow:0 4px 12px rgba(15,23,42,0.05); }
+  .card h2 { margin:0 0 12px; font-size:18px; color:#1e293b; }
+  .card img { width:100%; border-radius:8px; border:1px solid #cbd5e1; display:block; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:0.92em; }
+  @media print { .nav, .video-box, .btn-row { display:none; } .card { page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="../index.html" style="text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#e2e8f0;color:#0f172a;">🏠 全部總指南</a>
+    <a href='guide_forms.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📝 填表同工指南</a><a href='guide_schedule_prep.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📅 建表同工指南</a><a href='guide_docs_ppt.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🎬 週報/PPT 生成指南</a><a href='guide_youtube_live.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🔴 YouTube 直播指南</a><a href='guide_admin.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#1e3a8a;color:#fff;'>🛡️ 管理員專屬指南</a>
+  </div>
+  <div class="hero">
+    <h1>🛡️ 管理員與核心多權限同工專屬操作指南（0 號總控台）</h1>
+    <p>適用對象：PNCC 擁有者、系統管理員，以及身兼排班／生成／直播的多權限核心同工</p>
+    <div class="btn-row">
+      <a class="btn btn-vid" href="guide_admin.mp4" download>🎬 下載本角色教學短片（2 分 53 秒）</a>
+      <a class="btn btn-pdf" href="guide_admin.pdf" download>📕 下載本角色 PDF 手冊</a>
+      <a class="btn btn-home" href="../index.html">📖 查看完整 13 頁總指南</a>
+    </div>
+  </div>
+  <div class="video-box">
+    <video controls preload="metadata" poster="../screenshots/admin_01_layered_architecture.png">
+      <source src="guide_admin.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="checklist">
+    <h2>✅ 本角色重點速查</h2>
+    <ul><li>將 <code>PNCC_Admin/0_PNCC_All_In_One_Colab.ipynb</code> 的 Colab 網址加入瀏覽器書籤：1 次掛載即可使用全部 5 大分頁並「🚀 一鍵全自動執行」。</li><li><strong>分頁 4（🛡️ 管理員權限台）</strong>：一鍵查看 7 項雲端資源權限矩陣與安全異常警示；輸入同工 Google Email 選角色，先 Dry-Run 預覽再套用（自動設主目錄唯讀＋output可寫），並透過 Gmail / Drive 自動寄送專屬角色指南＋個人微信複製文案！</li><li><strong>分頁 5（🗂️ 歷史與歸檔台）</strong>：隨時查看最終版 vs 歷史舊版空間佔用；支援先 Dry-Run 預覽再「🧹 一鍵清空全部歷史檔（嚴格保留最終正式版與 _archive/）」，或單獨刪除、壓縮 ZIP 歸檔、⏪ 還原為正式版、🚚 轉移至任意自訂路徑。</li><li>預留 <code>PNCC_Admin/notification_channels.sample.json</code>，日後改名為 <code>notification_channels.json</code> 填入 Token 即可啟用 LINE／個人微信中繼／通用 Webhook 自動推播。</li></ul>
+  </div>
+  <section class='card'><h2>1. 一、4 層最小權限架構：主目錄唯讀防誤刪＋獨立密鑰目錄隔離</h2><img src='../screenshots/admin_01_layered_architecture.png' alt='一、4 層最小權限架構：主目錄唯讀防誤刪＋獨立密鑰目錄隔離'></section><section class='card'><h2>2. 二、分頁 4 管理員控制台：全域權限矩陣、一鍵分配／回收與自動寄送指南</h2><img src='../screenshots/admin_02_permissions_and_welcome.png' alt='二、分頁 4 管理員控制台：全域權限矩陣、一鍵分配／回收與自動寄送指南'></section><section class='card'><h2>3. 三、分頁 5 歷史與歸檔控制台（清空／壓縮／還原／轉移）＋一鍵全自動執行</h2><img src='../screenshots/admin_03_history_and_all_in_one.png' alt='三、分頁 5 歷史與歸檔控制台（清空／壓縮／還原／轉移）＋一鍵全自動執行'></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>填表同工速成指南（領會／講員／報告／執事） — PNCC</title>
+<style>
+  body { margin:0; font-family:"PingFang TC","Microsoft JhengHei",sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }
+  .wrap { max-width:1060px; margin:0 auto; padding:24px 18px 48px; }
+  .nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; }
+  .hero { background:linear-gradient(135deg,#0f172a,#16a34a); color:#fff; border-radius:16px; padding:24px 28px; margin-bottom:20px; }
+  .hero h1 { margin:0 0 8px; font-size:26px; }
+  .hero p { margin:0 0 14px; opacity:0.92; font-size:15px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:10px; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn-pdf { background:#fff; color:#0f172a; }
+  .btn-vid { background:#f59e0b; color:#fff; }
+  .btn-home { background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.4); }
+  .video-box { background:#0f172a; border-radius:14px; padding:12px; margin-bottom:20px; }
+  .video-box video { width:100%; border-radius:8px; display:block; }
+  .checklist { background:#fff; border-left:6px solid #16a34a; border-radius:12px; padding:16px 22px; margin-bottom:20px; box-shadow:0 4px 14px rgba(15,23,42,0.06); }
+  .checklist h2 { margin:0 0 8px; font-size:19px; color:#16a34a; }
+  .checklist ul { margin:0; padding-left:20px; }
+  .checklist li { margin:6px 0; font-size:15px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px 20px; margin-bottom:18px; box-shadow:0 4px 12px rgba(15,23,42,0.05); }
+  .card h2 { margin:0 0 12px; font-size:18px; color:#1e293b; }
+  .card img { width:100%; border-radius:8px; border:1px solid #cbd5e1; display:block; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:0.92em; }
+  @media print { .nav, .video-box, .btn-row { display:none; } .card { page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="../index.html" style="text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#e2e8f0;color:#0f172a;">🏠 全部總指南</a>
+    <a href='guide_forms.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#1e3a8a;color:#fff;'>📝 填表同工指南</a><a href='guide_schedule_prep.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>📅 建表同工指南</a><a href='guide_docs_ppt.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🎬 週報/PPT 生成指南</a><a href='guide_youtube_live.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🔴 YouTube 直播指南</a><a href='guide_admin.html' style='text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:#1e3a8a;border:1px solid #cbd5e1;'>🛡️ 管理員專屬指南</a>
+  </div>
+  <div class="hero">
+    <h1>📝 填表同工速成指南（領會／講員／報告／執事）</h1>
+    <p>適用對象：僅負責填寫本週 4 份 Excel 分工表單的同工（完全不需開 Colab 或看程式碼）</p>
+    <div class="btn-row">
+      <a class="btn btn-vid" href="guide_forms.mp4" download>🎬 下載本角色教學短片（1 分 01 秒）</a>
+      <a class="btn btn-pdf" href="guide_forms.pdf" download>📕 下載本角色 PDF 手冊</a>
+      <a class="btn btn-home" href="../index.html">📖 查看完整 13 頁總指南</a>
+    </div>
+  </div>
+  <div class="video-box">
+    <video controls preload="metadata" poster="../screenshots/03_user_add_shortcut.png">
+      <source src="guide_forms.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="checklist">
+    <h2>✅ 本角色重點速查</h2>
+    <ul><li>只需要被管理員分享 <code>forms</code> 資料夾（看不到任何程式碼，不會誤觸）。</li><li>首次使用從 <code>Shared with me</code> 對 <code>forms</code> 右鍵 → <strong>Organize → Add shortcut to Drive</strong> → 選 <code>My Drive</code>（切勿建立副本！）。</li><li>每週打開 <code>My Drive &gt; forms &gt; weekly worship forms &gt; &lt;主日日期&gt;</code>，只打開自己負責的那 1 份表格、只填淺黃色欄位。</li><li>看到右上角 <code>Saved to Drive</code> 即可關閉分頁，系統自動同步給週報與 PPT 同工！</li></ul>
+  </div>
+  <section class='card'><h2>1. 步驟 1（僅首次，30 秒）：將教會共享的 forms 新增捷徑至 My Drive</h2><img src='../screenshots/03_user_add_shortcut.png' alt='步驟 1（僅首次，30 秒）：將教會共享的 forms 新增捷徑至 My Drive'></section><section class='card'><h2>2. 步驟 2（每週 2–5 分鐘）：打開對應日期資料夾，只填「淺黃色儲存格」</h2><img src='../screenshots/06_step2_fill_four_forms.png' alt='步驟 2（每週 2–5 分鐘）：打開對應日期資料夾，只填「淺黃色儲存格」'></section>
+</div>
+</body>
+</html>

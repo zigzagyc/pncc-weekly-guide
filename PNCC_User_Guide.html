@@ -166,7 +166,7 @@
   }
   @media print {
     body { background: #fff; }
-    .hero-actions, .nav-bar, .video-card { display: none !important; }
+    .hero-actions, .nav-bar, .video-card, .role-hub { display: none !important; }
     .container { max-width: 100%; margin: 12px 0; padding: 0; gap: 16px; }
     .step-card { box-shadow: none; page-break-after: always; break-after: page; }
     .step-card:last-child { page-break-after: auto; break-after: auto; }
@@ -187,6 +187,52 @@
     <a class="nav-pill" href="#step-01">1. 系統總覽</a><a class="nav-pill" href="#step-02">2. 管理員配置</a><a class="nav-pill" href="#step-03">3. 步驟 0A（必做一次）</a><a class="nav-pill" href="#step-04">4. 步驟 0B（實例）</a><a class="nav-pill" href="#step-05">5. 每週步驟 1</a><a class="nav-pill" href="#step-06">6. 每週步驟 2</a><a class="nav-pill" href="#step-07">7. 每週步驟 3A</a><a class="nav-pill" href="#step-08">8. 每週步驟 3B</a><a class="nav-pill" href="#step-09">9. 每週步驟 3C</a><a class="nav-pill" href="#step-10">10. 每週步驟 4</a><a class="nav-pill" href="#step-11">11. 網站複製更新</a><a class="nav-pill" href="#step-12">12. 直播與安全預檢</a><a class="nav-pill" href="#step-13">13. 速查與排錯</a>
   </nav>
   <main class="container">
+    <section class="role-hub" style="background:#fff; border:2px solid #cbd5e1; border-radius:16px; padding:18px 22px; box-shadow:0 8px 22px rgba(15,23,42,0.06);">
+      <h2 style="margin:0 0 6px; font-size:20px; color:#1e3a8a;">🎯 按角色快速選擇您的專屬指南與短片（不用看整本，1.5–3 分鐘上手！）</h2>
+      <p style="margin:0 0 14px; font-size:14px; color:#475569;">點擊您負責的角色卡片，即可直接觀看專屬短片、在線圖文與下載 PDF：</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <div style="border-top:5px solid #16a34a; border-radius:12px; background:#f0fdf4; padding:12px 14px;">
+          <div style="font-weight:900; color:#166534; font-size:15.5px;">📝 1. 填表同工速成指南</div>
+          <div style="font-size:12.5px; color:#334155; margin:4px 0 8px;">領會／講員／報告／執事（只填黃色格子，完全免看程式）</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-weight:700;">
+            <a href="guides/guide_forms.html" style="background:#16a34a;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;">🌐 圖文＋短片</a>
+            <a href="guides/guide_forms.pdf" style="background:#fff;color:#166534;border:1px solid #86efac;padding:4px 9px;border-radius:6px;text-decoration:none;">📕 PDF</a>
+          </div>
+        </div>
+        <div style="border-top:5px solid #0284c7; border-radius:12px; background:#f0f9ff; padding:12px 14px;">
+          <div style="font-weight:900; color:#0369a1; font-size:15.5px;">📅 2. 排班／建表同工指南</div>
+          <div style="font-size:12.5px; color:#334155; margin:4px 0 8px;">1 號腳本：預建未來 4 週／整月表單與安全同步</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-weight:700;">
+            <a href="guides/guide_schedule_prep.html" style="background:#0284c7;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;">🌐 圖文＋短片</a>
+            <a href="guides/guide_schedule_prep.pdf" style="background:#fff;color:#0369a1;border:1px solid #7dd3fc;padding:4px 9px;border-radius:6px;text-decoration:none;">📕 PDF</a>
+          </div>
+        </div>
+        <div style="border-top:5px solid #2563eb; border-radius:12px; background:#eff6ff; padding:12px 14px;">
+          <div style="font-weight:900; color:#1d4ed8; font-size:15.5px;">🎬 3. 週報／PPT 生成指南</div>
+          <div style="font-size:12.5px; color:#334155; margin:4px 0 8px;">2 號腳本：5 大獨立任務按鈕、網站與個人微信一鍵複製</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-weight:700;">
+            <a href="guides/guide_docs_ppt.html" style="background:#2563eb;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;">🌐 圖文＋短片</a>
+            <a href="guides/guide_docs_ppt.pdf" style="background:#fff;color:#1d4ed8;border:1px solid #93c5fd;padding:4px 9px;border-radius:6px;text-decoration:none;">📕 PDF</a>
+          </div>
+        </div>
+        <div style="border-top:5px solid #dc2626; border-radius:12px; background:#fef2f2; padding:12px 14px;">
+          <div style="font-weight:900; color:#b91c1c; font-size:15.5px;">🔴 4. YouTube 直播指南</div>
+          <div style="font-size:12.5px; color:#334155; margin:4px 0 8px;">3 號腳本：獨立受限憑證、OBS 密鑰與防重複建立</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-weight:700;">
+            <a href="guides/guide_youtube_live.html" style="background:#dc2626;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;">🌐 圖文＋短片</a>
+            <a href="guides/guide_youtube_live.pdf" style="background:#fff;color:#b91c1c;border:1px solid #fca5a5;padding:4px 9px;border-radius:6px;text-decoration:none;">📕 PDF</a>
+          </div>
+        </div>
+        <div style="border-top:5px solid #7c3aed; border-radius:12px; background:#f5f3ff; padding:12px 14px;">
+          <div style="font-weight:900; color:#5b21b6; font-size:15.5px;">🛡️ 5. 管理員專屬操作指南</div>
+          <div style="font-size:12.5px; color:#334155; margin:4px 0 8px;">0 號 5 分頁總控台：同工權限矩陣、發歡迎信與歷史歸檔清理</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:12.5px; font-weight:700;">
+            <a href="guides/guide_admin.html" style="background:#7c3aed;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;">🌐 圖文＋短片</a>
+            <a href="guides/guide_admin.pdf" style="background:#fff;color:#5b21b6;border:1px solid #c4b5fd;padding:4px 9px;border-radius:6px;text-decoration:none;">📕 PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="video-card" id="walkthrough-video">
       <div class="hdr">
         <h2>🎬 7 分鐘全程語音講解視頻（手機 / 微信 / 電腦均可直接播放）</h2>
