@@ -178,18 +178,18 @@
     <h1>📖 PNCC 主日週報與敬拜 PPT 自動化系統 — 同工操作指南</h1>
     <p>PNCC Weekly Bulletin (.docx) &amp; Worship Slides (.pptx) — Step-by-Step Guide (English Google UI · Shared Drive + Personal Google Account)</p>
     <div class="hero-actions">
-      <a class="hero-btn primary" href="#walkthrough-video">🎬 在線觀看 6 分鐘語音教學視頻</a>
-      <a class="hero-btn secondary" href="PNCC_User_Guide.pdf" download>📕 下載 11 頁高清 PDF 手冊</a>
+      <a class="hero-btn primary" href="#walkthrough-video">🎬 在線觀看 7 分鐘語音教學視頻</a>
+      <a class="hero-btn secondary" href="PNCC_User_Guide.pdf" download>📕 下載 13 頁高清 PDF 手冊</a>
       <a class="hero-btn secondary" href="PNCC_User_Guide_Walkthrough.mp4" download>⬇️ 下載教學視頻 (.mp4)</a>
     </div>
   </div>
   <nav class="nav-bar">
-    <a class="nav-pill" href="#step-01">1. 系統總覽</a><a class="nav-pill" href="#step-02">2. 管理員配置</a><a class="nav-pill" href="#step-03">3. 步驟 0A（必做一次）</a><a class="nav-pill" href="#step-04">4. 步驟 0B（實例）</a><a class="nav-pill" href="#step-05">5. 每週步驟 1</a><a class="nav-pill" href="#step-06">6. 每週步驟 2</a><a class="nav-pill" href="#step-07">7. 每週步驟 3A</a><a class="nav-pill" href="#step-08">8. 每週步驟 3B</a><a class="nav-pill" href="#step-09">9. 每週步驟 3C</a><a class="nav-pill" href="#step-10">10. 每週步驟 4</a><a class="nav-pill" href="#step-11">11. 速查與排錯</a>
+    <a class="nav-pill" href="#step-01">1. 系統總覽</a><a class="nav-pill" href="#step-02">2. 管理員配置</a><a class="nav-pill" href="#step-03">3. 步驟 0A（必做一次）</a><a class="nav-pill" href="#step-04">4. 步驟 0B（實例）</a><a class="nav-pill" href="#step-05">5. 每週步驟 1</a><a class="nav-pill" href="#step-06">6. 每週步驟 2</a><a class="nav-pill" href="#step-07">7. 每週步驟 3A</a><a class="nav-pill" href="#step-08">8. 每週步驟 3B</a><a class="nav-pill" href="#step-09">9. 每週步驟 3C</a><a class="nav-pill" href="#step-10">10. 每週步驟 4</a><a class="nav-pill" href="#step-11">11. 網站複製更新</a><a class="nav-pill" href="#step-12">12. 直播與安全預檢</a><a class="nav-pill" href="#step-13">13. 速查與排錯</a>
   </nav>
   <main class="container">
     <section class="video-card" id="walkthrough-video">
       <div class="hdr">
-        <h2>🎬 6 分鐘全程語音講解視頻（手機 / 微信 / 電腦均可直接播放）</h2>
+        <h2>🎬 7 分鐘全程語音講解視頻（手機 / 微信 / 電腦均可直接播放）</h2>
         <span style="font-size:13.5px; color:#1d4ed8; font-weight:700;">1080p 高清 · 普通話語音旁白</span>
       </div>
       <div class="video-wrap">
@@ -224,20 +224,20 @@
               <div class="step-hdr">
                 <span class="pill">管理員配置</span>
                 <div>
-                  <h2>2. 管理員一次性共享文件夾與 schedule.xlsx（含 cookies 與並發安全說明）</h2>
-                  <div class="sub">Admin One-Time Setup: Share PNCC_Weekly_Auto, forms, and schedule.xlsx (if stored separately)</div>
+                  <h2>2. 管理員一次性分層共享（唯一正本・總表與 cookies 受限保護）</h2>
+                  <div class="sub">Admin One-Time Setup: Layered Permissions on PNCC Google Drive (No Personal Copies)</div>
                 </div>
               </div>
               <div class="img-wrap">
-                <img src="screenshots/02_admin_share_folders.png" alt="管理員一次性共享文件夾與 schedule.xlsx（含 cookies 與並發安全說明）" loading="lazy">
+                <img src="screenshots/02_admin_share_folders.png" alt="管理員一次性分層共享（唯一正本・總表與 cookies 受限保護）" loading="lazy">
               </div>
               <div class="notes">
         <ol>
-          <li><strong>僅填表同工</strong>：右鍵 <code>forms</code> → <strong>Share</strong> → 權限設為 <strong>Editor</strong>。</li>
-          <li><strong>負責生成週報/PPT 同工</strong>：共享 <code>PNCC_Weekly_Auto</code> 與 <code>forms</code>（均設為 <strong>Editor</strong>）。</li>
-          <li><strong>關於 <code>schedule.xlsx</code></strong>：若放在 <code>PNCC_Weekly_Auto/</code> 裡面會<strong>自動隨文件夾共享</strong>；若單獨放在別處或為獨立 Google Sheet，<strong>必須額外 Share 給生成同工</strong>（至少 <strong>Viewer</strong>，需修改則 <strong>Editor</strong>）。</li>
+          <li><strong>唯一正本原則</strong>：<code>PNCC_Weekly_Auto</code>、<code>forms</code> 與 <code>youtube_auth/cookies.txt</code> 皆只保留在 <strong>PNCC 教會 Google Drive</strong> 唯一一份，所有同工一律用 <strong>Add shortcut to Drive（捷徑）</strong>，切勿複製到個人賬號！</li>
+          <li><strong>即時服事總表不對外公開</strong>：維持在原私密位置，由 Colab 透過 Google Drive File ID（<code>1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D</code>）即時讀取，只需授予步驟 1 建表同工 <strong>Viewer</strong> 權限；步驟 2/3 無權限時自動靜默略過。</li>
+          <li><strong><code>youtube_auth/</code>（含 <code>cookies.txt</code> 與 YouTube 憑證）</strong>：僅共享給授權的影音／直播同工；<code>website_sync/</code> 僅開放寫入權限給負責網站發布的同工。</li>
         </ol>
-        <div class="warn"><strong>🔒 不必每人準備 cookies.txt！</strong>只需管理員放一份「教會專用賬號」的 <code>cookies.txt</code> 即可（切勿放個人私人 Gmail cookies）。系統會自動複製到臨時目錄只讀使用，絕不會被多個同工同時寫壞；且系統內置<strong>雲端生成鎖</strong>，防止兩人同時點生成造成覆蓋衝突。</div>
+        <div class="warn"><strong>🛡️ 全腳本內置權限預檢 &amp; 雲端生成鎖：</strong>任何腳本啟動前都會先檢查權限，缺權限立即鎖定按鈕並顯示具體處理步驟，絕不在自動更新過程中寫壞已填表格！</div>
         </div>
             </section>
             
@@ -345,18 +345,18 @@
               <div class="step-hdr">
                 <span class="pill">每週步驟 3B</span>
                 <div>
-                  <h2>8. 從上到下依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）</h2>
-                  <div class="sub">Weekly Step 3B: Click Play (▶) on Cells 1, 2, and 3 in Order</div>
+                  <h2>8. 無代碼純表單界面：依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）</h2>
+                  <div class="sub">Weekly Step 3B: All Python Code Hidden by Default (cellView=form) — Just Click Play (▶) on Cells 1, 2, and 3</div>
                 </div>
               </div>
               <div class="img-wrap">
-                <img src="screenshots/08_step3_run_cells_1_2_3.png" alt="從上到下依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）" loading="lazy">
+                <img src="screenshots/08_step3_run_cells_1_2_3.png" alt="無代碼純表單界面：依次點擊第 1 步 → 第 2 步 → 第 3 步的「▶ 運行鍵」（前期約 45 – 65 秒）" loading="lazy">
               </div>
               <div class="notes">
         <ol>
+          <li><strong>🙈 全部三支腳本皆已隱藏代碼</strong>：打開只看到標題、路徑輸入框（進階用戶仍可直接修改 <code>MyDrive/Church/...</code>）與互動按鈕，<strong>不用再向下滾動翻過數百行代碼</strong>！</li>
           <li><strong>第 1 步（30–50 秒）</strong>：掛載 Drive 與安裝環境，看到 <code>✅ 環境準備完成！</code>。</li>
-          <li><strong>第 2 步（5–15 秒）</strong>：確認路徑無誤後點 <code>▶</code>（彈出授權點 <strong>Allow</strong>）。</li>
-          <li><strong>第 3 步（2 秒）</strong>：展開一站式互動操作面板，默認自動選中本週主日 (⭐)。</li>
+          <li><strong>第 2 步（5–15 秒）</strong>：確認路徑並自動顯示彩色<strong>權限預檢卡片</strong>；<strong>第 3 步（2 秒）</strong>：展開分項任務儀表板並自動掃描本週主日就緒狀態。</li>
         </ol>
         </div>
             </section>
@@ -365,26 +365,25 @@
               <div class="step-hdr">
                 <span class="pill">每週步驟 3C</span>
                 <div>
-                  <h2>9. 切換表單目錄 · 一鍵打開表單填寫 · 點擊生成並看真實耗時</h2>
-                  <div class="sub">Weekly Step 3C: Switch Forms Folder, Open Forms Directly in Google Sheets & Generate</div>
+                  <h2>9. 分項任務儀表板：依賴齊全自動亮燈解鎖，各組獨立產出免等待！</h2>
+                  <div class="sub">Weekly Step 3C: 5 Independent Dependency-Gated Activity Buttons + Safe _DRAFT Training Mode</div>
                 </div>
               </div>
               <div class="img-wrap">
-                <img src="screenshots/09_step3_check_and_generate.png" alt="切換表單目錄 · 一鍵打開表單填寫 · 點擊生成並看真實耗時" loading="lazy">
+                <img src="screenshots/09_step3_check_and_generate.png" alt="分項任務儀表板：依賴齊全自動亮燈解鎖，各組獨立產出免等待！" loading="lazy">
               </div>
               <div class="notes">
         <ul>
-          <li><strong>📂 隨時切換表單目錄</strong>：可在面板的「快速選擇」或「表單目錄」直接切換其他 <code>forms</code> 文件夾並掃描。</li>
-          <li><strong>📝 一鍵在線填寫 / 修改</strong>：點擊綠色卡片中對應的 1–4 號表單按鈕，直接在新標籤頁用 <strong>Google Sheets</strong> 編輯，改完關閉標籤頁即可重新生成！</li>
-          <li><strong>⏱️ 真實耗時預估（PNCC Google Drive 實測）</strong>：
+          <li><strong>🚦 5 個獨立按鈕・互不卡關</strong>：系統自動檢查 4 份表單，哪個任務條件已滿，按鈕就自動亮起解鎖（改完表單點 <strong>🔄 重新檢查各任務就緒狀態</strong> 立即更新）：
             <ul>
-              <li>🔍 檢查完整度：<strong>2 – 5 秒</strong> &nbsp;|&nbsp; ⚡ 快速審閱版（跳過視頻）：<strong>15 – 30 秒</strong></li>
-              <li>🎬 正式主日版（<strong>本週首次</strong>，3 首新歌＋平衡音量＋打包 ~200 MB）：<strong>約 5 – 10 分鐘</strong>（視網速偶爾可達 12 分鐘）</li>
-              <li>🎬 改錯字後<strong>重新生成正式版</strong>（複用視頻緩存）：<strong>約 1 – 2 分鐘</strong></li>
+              <li><strong>🌐 教會網站複製文字（~1 秒）</strong>：只需<strong>表單 2</strong>（講員／講題／證道經文）即可先產出！</li>
+              <li><strong>📄 主日週報 (.docx，~2 秒) ＆ 💬 微信/LINE 文案（~1 秒）</strong>：只需講道、報告／出席／奉獻、服事表與<strong>詩歌名稱</strong>，<strong>完全不必等 YouTube 連結或讀經</strong>！</li>
+              <li><strong>⚡ 投影片快速版（~10 秒）</strong>：補上<strong>讀經經文</strong>即解鎖；<strong>🎬 正式版（首次 5–10 分鐘／重跑 1–2 分鐘）</strong>：補齊詩歌 YouTube 連結（或快取 MP4）即解鎖！</li>
             </ul>
           </li>
+          <li><strong>⚠️ 演練／草稿模式（教學訓練用，預設關閉）</strong>：勾選後可試跑尚未齊全的任務，但檔案會自動加上 <code>_DRAFT</code> 標記（絕不覆蓋正式檔）並跳出醒目紅框警示「內容不完整，切勿對外分享或主日使用」。</li>
         </ul>
-        <div class="warn"><strong>🚨 運行期間請勿關閉瀏覽器標籤頁！</strong>請務必等到黑框最底部打印綠色的 <code>=== ✅ 生成完成與自動品質審核 ===</code> 才算真正完成。</div>
+        <div class="warn"><strong>🚨 生成正式版投影片期間請勿關閉標籤頁！</strong>請務必等到黑框底部打印綠色的 <code>=== ✅ 生成完成與自動品質審核 ===</code> 才算真正完成。</div>
         </div>
             </section>
             
@@ -410,14 +409,54 @@
             
             <section class="step-card" id="step-11">
               <div class="step-hdr">
+                <span class="pill">網站複製更新</span>
+                <div>
+                  <h2>11. 教會網站兩處更新：自動產出繁體講道與完整經文，複製貼上再發布（約 30 秒）</h2>
+                  <div class="sub">Google Sites Update (Home & Worship Pages): Auto-Formatted Text + Preview → Copy-Paste → Manual Publish</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/11_step5_website_draft_publish.png" alt="教會網站兩處更新：自動產出繁體講道與完整經文，複製貼上再發布（約 30 秒）" loading="lazy">
+              </div>
+              <div class="notes">
+        <ol>
+          <li><strong>自動整理繁體經文</strong>：在 2 號腳本生成週報時會自動產生，或點 <strong>「📋 僅產生教會網站複製貼上文字」</strong>——自動從和合本聖經庫帶出本週日期、講員（含稱謂）、講題與完整逐節經文，並存成 <code>output/website_copy_&lt;日期&gt;.txt</code>。</li>
+          <li><strong>貼入兩處並由同工手動發布</strong>：全選複製文字框 → 點連結打開 <code>My Drive\新城教会</code> → 貼到「<strong>主頁 (教会)</strong>」與「<strong>崇拜頁 (崇拜)</strong>」兩處（保留「週報」超連結，視需要更新頂部橫幅日期）→ 確認無誤按右上角 <strong>Publish</strong>！</li>
+          <li><strong>保留未來升級空間</strong>：專案另附 <code>cloud/website_widget/Code.gs</code> 與 <code>GOOGLE_SITES_AUTO_UPDATE_GUIDE.md</code>，日後需要時可隨時升級為免手動內嵌同步。</li>
+        </ol>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-12">
+              <div class="step-hdr">
+                <span class="pill">直播與安全預檢</span>
+                <div>
+                  <h2>12. 3 號腳本自動建 YouTube 直播 ＋ 全腳本權限預檢與防破壞保護</h2>
+                  <div class="sub">Notebook 3 YouTube Live Automation & Preflight Permission / Non-Destructive Safety Checks</div>
+                </div>
+              </div>
+              <div class="img-wrap">
+                <img src="screenshots/12_step6_youtube_live_and_preflight.png" alt="3 號腳本自動建 YouTube 直播 ＋ 全腳本權限預檢與防破壞保護" loading="lazy">
+              </div>
+              <div class="notes">
+        <ul>
+          <li><strong>🔴 YouTube 直播自動建立（3 號腳本）</strong>：授權影音同工打開 <code>3_PNCC_Create_YouTube_Live_Colab.ipynb</code>，自動讀取本週講員／講題／經文並複用上週 OBS 推流金鑰，預覽確認後一鍵建立直播並自動帶入微信／LINE 文案！</li>
+          <li><strong>🛡️ 全腳本啟動前權限預檢</strong>：第 2 步先顯示彩色預檢卡片——必備權限不足時自動停用按鈕並給出處理步驟；不再偷偷在個人 My Drive 新建空 <code>forms</code> 資料夾。</li>
+          <li><strong>🗂️ 防破壞已填表格</strong>：1 號腳本同步或覆寫前自動備份至 <code>_backups/</code> 並使用原子寫入；若誤勾「強制覆寫」且表格已有同工填寫內容，會自動攔截並要求二次確認。</li>
+        </ul>
+        </div>
+            </section>
+            
+            <section class="step-card" id="step-13">
+              <div class="step-hdr">
                 <span class="pill">速查與排錯</span>
                 <div>
-                  <h2>11. 運行耗時速查表 & 常見問題 10 秒排查（含鎖定與 cookies 排錯）</h2>
+                  <h2>13. 運行耗時速查表 & 常見問題 10 秒排查（含權限預檢、鎖定與 cookies 排錯）</h2>
                   <div class="sub">Execution Time Reference Table & Top 4 Troubleshooting Fixes</div>
                 </div>
               </div>
               <div class="img-wrap">
-                <img src="screenshots/11_timing_and_troubleshooting.png" alt="運行耗時速查表 & 常見問題 10 秒排查（含鎖定與 cookies 排錯）" loading="lazy">
+                <img src="screenshots/13_timing_and_troubleshooting.png" alt="運行耗時速查表 & 常見問題 10 秒排查（含權限預檢、鎖定與 cookies 排錯）" loading="lazy">
               </div>
               <div class="notes">
         <p>建議將本頁收藏或打印貼在教會音控台，讓每位新輪值同工都能輕鬆上手、安心操作！</p>

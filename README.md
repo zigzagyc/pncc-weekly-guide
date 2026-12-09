@@ -1,6 +1,6 @@
 > 🌐 **推薦直接打開在線圖文＋視頻教學網頁（手機 / 微信 / 電腦免登錄即看）：** [https://zigzagyc.github.io/pncc-weekly-guide/](https://zigzagyc.github.io/pncc-weekly-guide/)
-> 📕 **直接下載 11 頁高清 PDF 手冊：** [PNCC_User_Guide.pdf](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide.pdf)
-> 🎬 **直接觀看 / 下載 6 分鐘普通話教學視頻：** [PNCC_User_Guide_Walkthrough.mp4](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide_Walkthrough.mp4)
+> 📕 **直接下載 13 頁高清 PDF 手冊：** [PNCC_User_Guide.pdf](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide.pdf)
+> 🎬 **直接觀看 / 下載 7 分 40 秒普通話教學視頻：** [PNCC_User_Guide_Walkthrough.mp4](https://zigzagyc.github.io/pncc-weekly-guide/PNCC_User_Guide_Walkthrough.mp4)
 
 ---
 
@@ -41,28 +41,27 @@
 | **步驟 3B**：⚡ 生成快速審閱版（跳過視頻） | **約 15 – 30 秒** | 打印 `=== ✅ 生成完成與自動品質審核 ===` | 適合初次核對錯字、經文與排版 |
 | **步驟 3C**：🎬 生成正式主日版（**本週首次**，3 首新歌） | **約 5 – 10 分鐘** | 打印 `=== ✅ 生成完成 ===` **＋ Drive 同步 30–60 秒** | 下載 3 首 1080p MP4＋平衡音量＋打包 ~200 MB（視網速偶爾可達 12 分鐘） |
 | **步驟 3D**：🎬 改錯字後**重新生成正式版** | **約 1 – 2 分鐘** | 打印 `=== ✅ 生成完成 ===` **＋ Drive 同步 30 秒** | 複用 `video_cache/` 緩存免重抓，僅需重新打包與同步 |
+| **步驟 5**：🌐 教會網站複製貼上文字產生 | **約 15 – 30 秒** | 顯示「✅ 已產生教會網站複製貼上文字」 | 全選複製貼到主頁＋「崇拜」頁兩處並手動發布 |
+| **步驟 6**：🔴 3 號腳本自動建立 YouTube 直播 | **約 30 秒** | 顯示 `🎉 教會 YouTube 直播已建立完成！` | 複用上週 OBS 推流設定並自動帶入微信／LINE 文案 |
 
 ---
 
-## 🏛️ 給管理員的一次性共享配置 (Admin One-Time Sharing Setup)
+## 🏛️ 給管理員的一次性分層共享配置 (Admin One-Time Layered Setup)
 
-![管理員一次性共享文件夾與 schedule.xlsx](screenshots/02_admin_share_folders.png)
+![管理員一次性分層共享配置](screenshots/02_admin_share_folders.png)
 
-### 需要共享哪些文件夾與文件？（包含 `schedule.xlsx`！）
-1. **僅需填寫表單的四組同工**：
-   - 右鍵點擊 `forms` 文件夾 → **`Share`** → 輸入同工 Gmail → 權限選 **`Editor`** → 勾選 **`Notify people`** → **`Send`**。
-2. **負責生成週報與 PPT 的授權同工**：
-   - 對 **`PNCC_Weekly_Auto`** 與 **`forms`** **兩個文件夾**分別右鍵 → **`Share`** → 權限都設為 **`Editor`**（必須為 `Editor`，Colab 才能把生成的 `.docx` / `.pptx` 與視頻緩存寫回雲盤）。
-3. **📊 關於 `schedule.xlsx` 需要單獨分享嗎？**
-   - **情況 A（默認推薦）**：如果 `schedule.xlsx` 放在 `PNCC_Weekly_Auto/` 文件夾內部，共享 `PNCC_Weekly_Auto` 時它會**自動繼承權限一起被共享**，無需單獨操作！
-   - **情況 B（單獨存放 / 獨立在線 Google Sheet）**：如果服事總表放在 `PNCC_Weekly_Auto` 外面，或是獨立的在線 Google Sheet，**就必須額外將它 `Share` 給生成同工**（只讀取設 **`Viewer`** 即可，若需修改總表則設 **`Editor`**）。
-
-### 🔒 關於 `cookies.txt` 與多人並發安全（必讀！）
-- **需要每人自己準備一個 `cookies.txt` 嗎？不需要！**
-  - 一般情況無需 cookies 即可正常下載 1080p；若 Colab IP 遇到 YouTube 驗證，只需管理員用**教會專用小號**導出**一份** `cookies.txt` 放在 `PNCC_Weekly_Auto/cookies.txt` 即可（⚠️ **切勿放入個人私人 Gmail 的 cookies**）。
-  - 系統運行時會自動把 `cookies.txt` **複製到本機臨時目錄只讀使用**，絕不會寫回覆蓋共享原文件，多人同時使用不會寫壞！
-- **多人同時點生成會不會互相寫壞文件 (corrupt)？不會！**
-  - 系統已內置 **🔒 雲端生成鎖 (`.pncc_generate.lock.json`)** 與 **原子寫入保護**：若同工 A 正在生成，同工 B 點擊生成時會立刻看到提示「同工 A 正在生成（已運行 X 分 Y 秒），請稍等」；若對方中途意外關閉瀏覽器，15 分鐘後自動過期解鎖（也可在確認無人運行時勾選「🔓 強制解除殘留鎖定」）。
+### 唯一正本與分層權限（切勿複製到個人賬號！）
+1. **唯一正本原則**：`PNCC_Weekly_Auto`、`forms` 與 `youtube_auth/cookies.txt` 皆**只由教會管理員上傳一份到 PNCC 教會 Google Drive**；所有同工一律透過 **`Add shortcut to Drive`（捷徑）** 存取，切勿複製獨立副本到個人賬號。
+2. **僅需填寫表單的四組同工**：
+   - 右鍵點擊 `forms` 文件夾 → **`Share`** → 權限選 **`Editor`**。
+3. **負責生成週報與 PPT 的授權同工**：
+   - 共享 **`PNCC_Weekly_Auto`** 與 **`forms`**（均為 **`Editor`**）。
+4. **📊 關於即時服事總表（受限文件，不需共享給所有人！）**：
+   - 總表維持在原本私密位置，由 Colab 透過 Google Drive File ID（`1xHFhS7ezn_55NUabSVBkDDsgVDdJhU1D`）即時讀取，不再在 `PNCC_Weekly_Auto/` 裡放靜態 `schedule.xlsx` 副本。
+   - **僅需授予步驟 1 建表同工 `Viewer` 權限**；步驟 2 / 步驟 3 的同工即使沒有總表權限，系統也會自動靜默略過、直接使用 4 份分工表單內容。
+5. **🔒 關於 `youtube_auth/`（含 `cookies.txt` 與 YouTube OAuth 憑證）與多人並發安全**：
+   - `cookies.txt` 統一保留在 PNCC 教會雲盤受限目錄 `PNCC_Weekly_Auto/youtube_auth/cookies.txt`（或填 PNCC Drive File ID，執行時僅暫存於 Colab `/tmp`，絕不複製到個人帳號），僅共享給授權影音／直播同工。
+   - 系統內置 **🛡️ 全腳本啟動前權限預檢**、**🔒 雲端生成鎖** 與 **原子寫入保護**：缺權限會立刻鎖定按鈕並顯示具體處理步驟，絕不寫壞已填表格！
 
 ---
 
@@ -141,26 +140,26 @@
    - `Warning: This notebook was not authored by Google.` → 點 **`Run anyway`**
    - `Permit this notebook to access your Google Drive files?` → 點 **`Connect to Google Drive`** → 選自己賬號 → **`Continue`** → **`Allow`**
 
-### 3B. 從上到下依次點擊第 1 步 → 第 2 步 → 第 3 步的 `▶` 運行鍵（約 45–65 秒）
+### 3B. 無代碼純表單界面：依次點擊第 1 步 → 第 2 步 → 第 3 步的 `▶` 運行鍵（約 45–65 秒）
 
 ![依次運行第 1 步、第 2 步、第 3 步](screenshots/08_step3_run_cells_1_2_3.png)
 
+- **🙈 全部三支腳本皆默認折疊隱藏代碼**：打開只看到標題、路徑輸入框（進階同工仍可直接修改 `MyDrive/Church/...`）與互動按鈕，**不用再往下翻過數百行代碼**！
 - **第 1 步（約 30–50 秒）**：掛載 Drive 並安裝環境，看到 `✅ 環境準備完成！`
-- **第 2 步（約 5–15 秒）**：確認路徑（放根目錄免改；放子文件夾按步驟 0B 修改），點擊 `▶`（彈出權限點 **`Allow`**）。
-- **第 3 步（約 2 秒）**：展開互動操作面板，默認自動選中本週主日 (`⭐ 本週主日`)！
+- **第 2 步（約 5–15 秒）**：確認路徑並自動顯示彩色**權限預檢卡片**。
+- **第 3 步（約 2 秒）**：展開**分項任務儀表板**，自動掃描本週主日 (`⭐ 本週主日`) 各任務就緒狀態！
 
-### 3C. 切換表單目錄 · 一鍵打開表單填寫 · 點擊生成
+### 3C. 分項任務儀表板：依賴齊全自動亮燈解鎖，各組獨立生成免等待！
 
-![切換表單目錄、一鍵打開表單填寫與耗時預估](screenshots/09_step3_check_and_generate.png)
+![分項任務依賴儀表板與演練草稿模式](screenshots/09_step3_check_and_generate.png)
 
-2 號腳本第 3 步面板現已集成全套一站式操作：
-1. **📂 切換 `forms` 目錄**：可通過「快速選擇」下拉框或「表單目錄」輸入框 + **「📂 切換目錄並掃描」** 隨時切換不同表單文件夾。
-2. **📝 直接打開本週表單在線填寫**：綠色卡片自動列出本週整個文件夾及 4 份表單按鈕，點擊即在新標籤頁直接進入 **Google Sheets** 填寫或修改，改完關掉標籤頁即可繼續！
-3. **三個功能按鈕**：
-   - 藍色 **`🔍 檢查 4 份表單完整度`**（約 2–5 秒）
-   - 橘色 **`⚡ 生成快速審閱版（略過影片）`**（約 15–30 秒）
-   - 綠色 **`🎬 生成正式主日版（含MP4影片）`**（**本週首次約 5–10 分鐘**；**改錯字重跑約 1–2 分鐘**）
-   - ⚠️ **運行期間請勿關閉瀏覽器標籤頁**，務必等到黑框底部打印綠色的 **`=== ✅ 生成完成與自動品質審核 ===`**！
+2 號腳本第 3 步為**5 個獨立分項任務按鈕**（表單修改後點 **`🔄 重新檢查各任務就緒狀態`** 立即刷新）：
+1. **🌐 產生教會網站文字（~1 秒）**：只需**表單 2**（講員／講題／證道經文）齊全即亮燈解鎖！
+2. **📄 生成主日週報 `.docx`（~2 秒）** & **💬 生成微信 / LINE 文案（~1 秒）**：只需講道、報告／出席／奉獻、服事表與**詩歌名稱**齊全即亮燈，**不必等 YouTube 連結或讀經經文**！
+3. **⚡ 投影片快速版（~10 秒，無影片）**：再補齊**讀經經文**即亮燈！
+4. **🎬 投影片正式版（首次 5–10 分鐘／重跑 1–2 分鐘）**：補齊詩歌 YouTube 連結（或 `video_cache/` 快取 MP4）即亮綠燈！
+5. **⚠️ 演練／草稿模式（教學訓練用，預設關閉）**：勾選後可試跑尚未齊全的任務，系統自動在檔名加上 **`_DRAFT`**（絕不覆蓋正式檔）並跳出紅框警示「內容不完整，切勿對外分享或用於主日崇拜」。
+   - ⚠️ **生成正式版投影片期間請勿關閉標籤頁**，務必等到黑框底部打印綠色的 **`=== ✅ 生成完成與自動品質審核 ===`**！
 
 ---
 
@@ -175,12 +174,31 @@
 
 ---
 
+## 🌐 教會網站兩處更新（主頁＋崇拜頁 — 一鍵產生繁體複製貼上文字，確認後手動發布）
+
+![教會網站兩處更新：自動產出繁體講道與完整經文，複製貼上再發布](screenshots/11_step5_website_draft_publish.png)
+
+1. **過渡期・複製貼上（現行預設，不改動原 Google Site）**：在 2 號腳本生成週報或點 **`📋 僅產生教會網站複製貼上文字（主頁＋崇拜頁）`**，會自動從和合本聖經庫查好「日期、講員（含稱謂）、講題、經文與完整逐節經文」顯示於複製框並另存為 `output/website_copy_<日期>.txt`；全選複製貼到 `My Drive\新城教会` 的「主頁 (`教会`)」與「崇拜頁 (`崇拜`)」兩處，核對無誤後手動按右上角「發布」即可！
+2. **未來可選升級**：專案已保留 `cloud/website_widget/Code.gs` 與 `cloud/GOOGLE_SITES_AUTO_UPDATE_GUIDE.md`，日後想改為免手動內嵌同步時可隨時啟用。
+
+---
+
+## 🔴 3 號腳本自動建立 YouTube 直播 ＋ 🛡️ 全腳本權限預檢與防破壞保護
+
+![3 號腳本自動建 YouTube 直播與全腳本權限預檢](screenshots/12_step6_youtube_live_and_preflight.png)
+
+- **YouTube 直播一鍵建立（`3_PNCC_Create_YouTube_Live_Colab.ipynb`）**：授權影音同工透過受限的 `youtube_auth/` 共享憑證管理同一個教會頻道，自動讀取本週講員／講題／經文、複用上週 OBS 推流金鑰，並自動把直播鏈接帶入微信／LINE 週報文案。
+- **全腳本啟動前權限預檢**：1、2、3 號腳本在第 2 步都會顯示彩色權限預檢卡片——缺必備權限立刻鎖定按鈕並給出處理步驟；忘了加 `forms` 捷徑時不再偷偷在個人 Drive 新建空資料夾。
+- **防破壞已填表單**：1 號腳本同步或覆寫前自動備份至 `_backups/` 並使用原子寫入；若誤勾「強制覆寫」且表格已有同工填好的講題／詩歌／報告，系統自動攔截並要求二次確認！
+
+---
+
 ## 🛠️ 運行耗時速查 & 常見問題 10 秒排查
 
-![運行耗時總表與常見問題排查](screenshots/11_timing_and_troubleshooting.png)
+![運行耗時總表與常見問題排查](screenshots/13_timing_and_troubleshooting.png)
 
-1. **報錯「找不到項目文件夾」**：確認已在 `Shared with me` 添加快捷方式；若放進了子文件夾（如 `Church/`），按步驟 0B 用 Colab 左側 **`Copy path`** 粘貼到第 2 步！
+1. **預檢顯示「🛑 缺少權限」或按鈕變灰**：照紅框中的「→」步驟確認已從 `Shared with me` 加入 `PNCC_Weekly_Auto` 與 `forms` 捷徑（或聯繫管理員授予權限）後重跑第 2 步即可。
 2. **`output/` 裡只有 `.docx`、沒看到 `.pptx`**：確認 Colab 已打印 `✅ 生成完成`，等 **30–60 秒**後按 `F5` 刷新 Google Drive 頁面。
 3. **讀經經文報錯**：確認格式為 `書卷名 章:節-節`（例如 `路加福音 10:25-37` 或整章 `詩篇 103`），多段經文用分號 `;` 隔開。
 4. **顯示「🔒 系統鎖定中」**：表示另一位同工正在生成，請等對方完成再重試（若對方中途關閉頁面，15 分鐘自動解鎖，或確認沒人在跑後勾選「🔓 強制解除殘留鎖定」）。
-5. **YouTube 提示 `Sign in to confirm you're not a bot`**：聯繫管理員更新教會專用 `cookies.txt` 到 `PNCC_Weekly_Auto/cookies.txt`，或把該首詩歌 `.mp4` 改名為歌名（如 `敬拜主.mp4`）拖進 `video_cache/` 再點生成即可！
+5. **YouTube 提示 `Sign in to confirm you're not a bot`**：請管理員更新 PNCC 雲端 `PNCC_Weekly_Auto/youtube_auth/cookies.txt`（無需複製到個人帳號），或把該首詩歌 `.mp4` 改名為歌名（如 `敬拜主.mp4`）拖進 `video_cache/` 再點生成即可！
