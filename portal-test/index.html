@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PNCC 同工帳號與服事管理門戶</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 48px; }
+  .hero { background: linear-gradient(135deg, #1e3a8a, #0284c7); color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 16px; }
+  .hero h1 { margin: 0 0 4px; font-size: 22px; }
+  .hero p { margin: 0; opacity: 0.92; font-size: 13.5px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+  .card h2 { margin: 0 0 10px; font-size: 18px; color: #1e3a8a; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+  input[type=text], input[type=email], input[type=date], input[type=time], select, textarea {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;
+  }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 6px; }
+  .check-item { display: flex; align-items: flex-start; gap: 7px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 13px; cursor: pointer; }
+  .btn { cursor: pointer; border: none; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 800; color: #fff; background: #2563eb; }
+  .btn.green { background: #16a34a; }
+  .btn.amber { background: #d97706; }
+  .btn.red { background: #dc2626; }
+  .btn.gray { background: #64748b; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn { cursor: pointer; padding: 8px 15px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font-weight: 800; font-size: 13.5px; }
+  .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .hidden { display: none !important; }
+  .msg { padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 13.5px; }
+  .msg.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .msg.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .msg.warn { background: #fff7ed; color: #9a3412; border: 1.5px solid #ea580c; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: #334155; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; background: #e0f2fe; color: #0369a1; }
+  .roster-grid { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .roster-grid th, .roster-grid td { border: 1px solid #cbd5e1; padding: 8px 9px; text-align: center; vertical-align: middle; }
+  .roster-grid th { background: #1e293b; color: #fff; font-weight: 800; }
+  .roster-grid td.role-col { background: #f1f5f9; font-weight: 800; color: #1e3a8a; width: 135px; }
+  .roster-cell { cursor: pointer; transition: background 0.15s; }
+  .roster-cell:hover { background: #eff6ff !important; }
+  .roster-cell.selected { outline: 2.5px solid #2563eb; background: #dbeafe !important; }
+  .st-chip { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 8px; margin-top: 3px; }
+  .st-confirmed { background: #dcfce7; color: #166534; }
+  .st-pending { background: #fef3c7; color: #92400e; }
+  .st-change { background: #fee2e2; color: #991b1b; }
+  .st-na { background: #f1f5f9; color: #64748b; }
+  .share-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn.teal { background: #0d9488; }
+  .btn.purple { background: #7c3aed; }
+  .canvas-wrap { margin-top: 12px; background: #0f172a; padding: 10px; border-radius: 12px; text-align: center; }
+  #rosterCanvas { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .test-banner { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 12px; font-weight: 700; }
+  @media (max-width: 640px) {
+    .wrap { padding: 10px 10px 36px; }
+    .hero { padding: 16px 16px; border-radius: 12px; }
+    .hero h1 { font-size: 18px; line-height: 1.35; }
+    .hero p { font-size: 12.5px; }
+    .card { padding: 14px 14px; border-radius: 12px; }
+    .card h2 { font-size: 16px; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+    .check-grid { grid-template-columns: 1fr; }
+    /* 16px prevents iOS Safari auto-zoom on focus; 44px ensures comfortable touch targets */
+    input[type=text], input[type=email], input[type=date], input[type=time], input[type=month], select, textarea {
+      font-size: 16px; padding: 10px 12px;
+    }
+    .btn { min-height: 44px; width: 100%; font-size: 15px; }
+    .tab-btn { flex: 1 1 auto; text-align: center; padding: 9px 12px; font-size: 13px; }
+    .share-bar { flex-direction: column; }
+    .roster-grid { font-size: 12px; }
+    .roster-grid th, .roster-grid td { padding: 6px 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>⛪ 賓州新城基督教會 (PNCC) — 同工帳號、排班與權限管理門戶</h1>
+    <p>全網頁版同工管理：自助註冊・嚴格隱私隔離・團契派工與時間衝突檢查・月度 8 大主日排班與微信／LINE PNG 圖・Google Drive 權限分配</p>
+    <div class="test-banner">🧪 獨立測試連結模式（尚未掛載至教會公開網站，內部測試確認後再發佈）</div>
+  </div>
+
+  <!-- Step 1: Email OTP Verification (New Registration & Sign-In) -->
+  <div id="loginBox" class="card">
+    <h2>🔐 第一步：驗證您的 Email（新用戶註冊 / 舊用戶登入共用）</h2>
+    <p style="font-size:13px;color:#475569;margin:0 0 10px;">
+      輸入您的常用 Email（建議使用 Google Email），系統將寄送 6 位數驗證碼；登入後您只看得到並編輯<strong>自己</strong>的資料，絕不會外洩給其他同工。
+    </p>
+    <div class="row">
+      <div>
+        <label>您的 Email</label>
+        <input id="inpLoginEmail" type="email" placeholder="name@gmail.com">
+      </div>
+      <div style="display:flex;align-items:flex-end;">
+        <button class="btn" onclick="doSendOtp()">📧 寄送 6 位數驗證碼</button>
+      </div>
+    </div>
+    <div id="otpStep" class="row hidden" style="margin-top:10px;">
+      <div>
+        <label>請輸入信箱收到的 6 位數驗證碼</label>
+        <input id="inpOtp" type="text" placeholder="例如 482910" maxlength="6">
+      </div>
+      <div style="display:flex;align-items:flex-end;">
+        <button class="btn green" onclick="doVerifyOtp()">✅ 驗證並進入門戶</button>
+      </div>
+    </div>
+    <div id="loginMsg"></div>
+  </div>
+
+  <!-- Step 2: Role-Aware Portal -->
+  <div id="portalBox" class="hidden">
+    <div class="card" style="padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div id="userHeader" style="font-size:14px;"></div>
+      <button class="btn gray" style="padding:6px 12px;font-size:12.5px;" onclick="doLogout()">登出</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBtnMe" onclick="showTab('me')">👤 我的資料與服事</button>
+      <button class="tab-btn hidden" id="tabBtnLeader" onclick="showTab('leader')">👥 團契／小組管理與派工</button>
+      <button class="tab-btn hidden" id="tabBtnRoster" onclick="showTab('roster')">📅 月度主日排班與微信圖</button>
+      <button class="tab-btn hidden" id="tabBtnAdmin" onclick="showTab('admin')">🛡️ 總管理員後台（含 Drive 權限）</button>
+    </div>
+
+    <!-- TAB 1: My Profile & My Tasks -->
+    <div id="tabMe">
+      <div class="card">
+        <h2>👤 我的聯絡資料與服事意願</h2>
+        <div class="row">
+          <div><label>姓名 *</label><input id="meName" type="text" placeholder="例如：張國強"></div>
+          <div>
+            <label>稱謂（自動同步週報與微信文案）</label>
+            <select id="meTitle">
+              <option value="">（選填）</option>
+              <option value="弟兄">弟兄</option>
+              <option value="姊妹">姊妹</option>
+              <option value="牧師">牧師</option>
+              <option value="長老">長老</option>
+              <option value="傳道">傳道</option>
+              <option value="執事">執事</option>
+              <option value="師母">師母</option>
+            </select>
+          </div>
+          <div>
+            <label>偏好聯絡方式</label>
+            <select id="mePref">
+              <option value="Email">Google Email</option>
+              <option value="個人微信">個人微信</option>
+              <option value="LINE">LINE</option>
+              <option value="電話/簡訊">電話 / 簡訊</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>手機電話</label><input id="mePhone" type="text" placeholder="215-xxx-xxxx"></div>
+          <div><label>個人微信號 (WeChat ID)</label><input id="meWechat" type="text" placeholder="選填"></div>
+          <div><label>LINE ID</label><input id="meLine" type="text" placeholder="選填"></div>
+        </div>
+
+        <label style="margin-top:14px;">🏘️ 所屬團契／教會組織（可複選多個）</label>
+        <div id="meGroupsGrid" class="check-grid"></div>
+
+        <label style="margin-top:14px;">🙌 感興趣／目前參與的同工事工（可複選，清單隨教會擴充自動更新）</label>
+        <div id="meMinistriesGrid" class="check-grid"></div>
+
+        <label>⏰ 可服事時段與備註</label>
+        <textarea id="meAvail" rows="2" placeholder="例如：每月第一、三週主日可服事；週五晚可參加團契"></textarea>
+
+        <div style="margin-top:14px;">
+          <button class="btn green" onclick="doSaveMe()">💾 儲存我的個人資料與服事意願</button>
+        </div>
+        <div id="meMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏖️ 休假／不可服事時段設定 (Vacation Mode)</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 10px;">
+          出差、旅遊、返鄉或身體不適時可預先設定不可服事期間；未來排班系統會自動避開。若此時段<strong>已排有服事（尤其是距離活動 7 天內的短通知 🚨）</strong>，系統會立即通知相關團契組長／事工負責人尋找替補，並提醒同步更新線上服事表與本週文檔！
+        </p>
+        <div class="row">
+          <div><label>開始日期 *</label><input id="vacStart" type="date"></div>
+          <div><label>結束日期 *</label><input id="vacEnd" type="date"></div>
+          <div><label>原因／備註（選填）</label><input id="vacReason" type="text" placeholder="例如：家庭旅遊／出差／臨時身體不適"></div>
+        </div>
+        <div class="row">
+          <div><label>選填：開始時間（空白＝全天）</label><input id="vacStartTime" type="time"></div>
+          <div><label>選填：結束時間（空白＝全天）</label><input id="vacEndTime" type="time"></div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn amber" onclick="doAddMyVacation()">🏖️ 設定不可服事時段</button>
+          </div>
+        </div>
+        <div id="vacMsg"></div>
+        <div id="vacWechatBox" class="hidden" style="margin-top:8px;">
+          <label>💬 微信／LINE 臨時調班協調文案（一鍵複製發給組長或群組）</label>
+          <textarea id="vacWechatText" rows="4"></textarea>
+          <button class="btn green" style="margin-top:6px;padding:6px 12px;font-size:13px;" onclick="copyBox('vacWechatText')">📋 一鍵複製貼到微信／LINE</button>
+        </div>
+        <h3 style="font-size:14.5px;margin:14px 0 6px;color:#334155;">📋 我目前生效的休假／不可服事紀錄</h3>
+        <div id="myVacationsBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📋 待我確認的月度主日排班（同意或提出意見／調班）</h2>
+        <div id="myRosterBox"></div>
+        <div id="myRosterMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>📅 我的待辦服事任務與最新通知</h2>
+        <div id="myTasksBox"></div>
+        <h3 style="font-size:15px;margin-top:14px;color:#334155;">📣 團契與教會通知</h3>
+        <div id="myNoticesBox"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Group Leader Console -->
+    <div id="tabLeader" class="hidden">
+      <div class="card" style="border-left:5px solid #dc2626;">
+        <h2>🚨 休假短通知與急需替補任務處理中心（替補＋線上／文檔同步追蹤）</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 10px;">
+          當同工啟動休假模式（特別是 7 天內短通知）影響到既有任務或主日排班時，會立即出現在此清單。選擇可服事的替補同工後，系統會自動更新線上排班、寄信確認雙方，並提醒週報／PPT／網站同工更新已生成文檔！
+        </p>
+        <div id="reassignQueueBox"></div>
+        <div id="reassignMsg"></div>
+        <div id="reassignWechatBox" class="hidden" style="margin-top:10px;">
+          <label>💬 調班完成公告文案（一鍵複製貼到個人微信／LINE 群組）</label>
+          <textarea id="reassignWechatText" rows="4"></textarea>
+          <button class="btn green" style="margin-top:6px;padding:6px 12px;font-size:13px;" onclick="copyBox('reassignWechatText')">📋 一鍵複製調班公告到微信／LINE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>👥 本團契／小組成員通訊錄（僅顯示您負責範圍・含近期休假標記）</h2>
+        <div style="overflow-x:auto;"><table id="leaderMembersTbl"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>📌 指派任務（含 DOCX / PPTX / YouTube / 微信文案製作與權限連動＋時間衝突檢查）</h2>
+        <div class="row">
+          <div><label>負責團契／事工／製作任務</label><select id="tskGroup" onchange="updateTaskPrivilegeHint()"></select></div>
+          <div><label>指派同工</label><select id="tskAssignee"></select></div>
+          <div><label>任務名稱</label><input id="tskTitle" type="text" placeholder="例如：生成 12/20 主日 PPTX／建立 YouTube 直播"></div>
+        </div>
+        <div id="tskPrivHint" style="margin-top:8px;"></div>
+        <div class="row">
+          <div><label>日期</label><input id="tskDate" type="date"></div>
+          <div><label>開始時間</label><input id="tskStart" type="time" value="14:30"></div>
+          <div><label>結束時間</label><input id="tskEnd" type="time" value="16:00"></div>
+        </div>
+        <label>任務備註</label>
+        <input id="tskNotes" type="text" placeholder="選填：提前 15 分鐘到場試音／完成後貼微信群等">
+        <div style="margin:10px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;"><input id="tskEmail" type="checkbox" checked> 同步寄送 Email 任務通知（附專屬操作指南）</label>
+          <label id="tskAutoGrantWrap" class="hidden" style="display:inline-flex;align-items:center;gap:6px;margin:0;color:#1d4ed8;"><input id="tskAutoGrant" type="checkbox" checked> 🔑 自動補齊該同工所需之 Google Drive 最小權限（不降級原有高權限）</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:#b91c1c;"><input id="tskOverride" type="checkbox"> 確認允許休假／時間重疊覆蓋</label>
+        </div>
+        <button class="btn" onclick="doAssignTask()">✅ 指派任務並檢查時間衝突</button>
+        <div id="tskMsg"></div>
+        <div id="tskWechatBox" class="hidden" style="margin-top:10px;">
+          <label>💬 個人微信／LINE 任務提醒文案（一鍵複製貼群）</label>
+          <textarea id="tskWechatText" rows="4"></textarea>
+          <button class="btn green" style="margin-top:6px;padding:6px 12px;font-size:13px;" onclick="copyBox('tskWechatText')">📋 一鍵複製貼到微信／LINE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📣 發布團契／事工即時通知（支援精準通知「本期當日排班支援同工」，如本週 5 位幫廚）</h2>
+        <div class="row">
+          <div><label>發送對象群組／事工</label><select id="ntcGroup"></select></div>
+          <div><label>選填：僅通知某日排班支援同工（空白＝通知全組）</label><input id="ntcDate" type="date"></div>
+          <div><label>通知標題</label><input id="ntcTitle" type="text" placeholder="例如：本週幫廚請提早 15 分鐘並自備圍裙"></div>
+        </div>
+        <label>通知內容</label>
+        <textarea id="ntcBody" rows="3"></textarea>
+        <label style="display:inline-flex;align-items:center;gap:6px;"><input id="ntcEmail" type="checkbox" checked> 透過 Email 寄給群組內全部成員</label>
+        <div style="margin-top:8px;"><button class="btn amber" onclick="doSendNotice()">📨 發布通知並產生微信文案</button></div>
+        <div id="ntcMsg"></div>
+        <div id="ntcWechatBox" class="hidden" style="margin-top:10px;">
+          <textarea id="ntcWechatText" rows="4"></textarea>
+          <button class="btn green" style="margin-top:6px;padding:6px 12px;font-size:13px;" onclick="copyBox('ntcWechatText')">📋 一鍵複製貼到個人微信群</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Monthly 8-Role Sunday Worship Roster & PNG Share -->
+    <div id="tabRoster" class="hidden">
+      <div class="card">
+        <h2>📅 月度 8 大主日崇拜服事排班（起草 → 寄信徵求確認 → 調班代簽 → 微信／LINE 排班圖）</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 10px;">
+          涵蓋 PNCC 全部 8 項主日服事（講員、敬拜帶領、敬拜小組、報告、準備餅杯、分發餅杯、影音、網頁及幻燈片支持）。點擊表格任一格即可在下方快速編輯或代簽確認。
+        </p>
+        <div class="row">
+          <div>
+            <label>選擇月份（YYYY-MM）</label>
+            <input id="rstMonth" type="month" value="2026-12">
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="doLoadMonthlyRoster()">📂 載入／起草該月排班</button>
+            <button class="btn amber" onclick="doPublishRoster()">📣 發佈草稿並寄確認信</button>
+          </div>
+        </div>
+        <div id="rstStatusBar" style="margin-top:10px;"></div>
+        <div id="rstConflictBox"></div>
+        <div id="rstGridWrap" style="overflow-x:auto;"></div>
+      </div>
+
+      <div class="card">
+        <h2>✏️ 快速編輯排班格（點擊上方表格任一格自動帶入）</h2>
+        <div class="row">
+          <div>
+            <label>主日日期 / 範圍</label>
+            <select id="rstEditDate" onchange="syncEditorFromDropdowns()"></select>
+          </div>
+          <div>
+            <label>服事項目</label>
+            <select id="rstEditRole" onchange="syncEditorFromDropdowns()"></select>
+          </div>
+          <div>
+            <label>服事同工姓名（多人可用頓號「、」或逗號分隔；非聖餐日填 NA）</label>
+            <input id="rstEditNames" type="text" list="rstMembersDatalist" placeholder="例如：譚利華、劉 迤">
+            <datalist id="rstMembersDatalist"></datalist>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>對應 Email（空白將自動依名冊姓名配對）</label>
+            <input id="rstEditEmails" type="text" placeholder="選填，多人以分號 ; 分隔">
+          </div>
+          <div>
+            <label>備註／調班紀錄</label>
+            <input id="rstEditNote" type="text" placeholder="選填：例如已微信口頭確認">
+          </div>
+        </div>
+        <div style="margin:10px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;">
+            <input id="rstNotifyChanged" type="checkbox" checked> ✉️ 人員變動時立刻寄確認信給該同工
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:#15803d;">
+            <input id="rstProxyConfirm" type="checkbox"> ✅ 專人代簽確認（如長輩已口頭／微信同意）
+          </label>
+        </div>
+        <button class="btn green" onclick="doSaveRosterSlot()">💾 儲存此排班格並重繪微信圖</button>
+        <div id="rstMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>🖼️ 微信／LINE 排班總表 PNG 圖片（黑底高對比／白底可選・手機與電腦一鍵分享）</h2>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;">
+            底色風格：
+            <select id="rstTheme" onchange="renderRosterCanvasPng()" style="width:auto;padding:5px 10px;">
+              <option value="dark">🌑 黑底白字高對比（微信群手機最易讀）</option>
+              <option value="light">☀️ 白底深藍標題（適合列印與公告欄）</option>
+            </select>
+          </label>
+          <button class="btn gray" style="padding:6px 12px;font-size:13px;" onclick="renderRosterCanvasPng()">🔄 重新繪製預覽圖</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="rosterCanvas" width="1440" height="760"></canvas>
+        </div>
+        <div class="share-bar">
+          <button class="btn green" onclick="shareRosterPngMobile()">📤 手機分享 PNG 到微信／LINE</button>
+          <button class="btn teal" onclick="copyRosterPngDesktop()">📋 電腦一鍵複製 PNG 圖片（貼微信／LINE）</button>
+          <button class="btn purple" onclick="downloadRosterPng()">⬇️ 下載高解析度 PNG</button>
+          <button class="btn gray" onclick="copyRosterText()">📝 複製繁體文字版</button>
+        </div>
+        <div id="rstShareMsg"></div>
+        <p style="font-size:12px;color:#64748b;margin:8px 0 0;">
+          💡 <strong>跨裝置提示：</strong>手機瀏覽器點「📤 手機分享 PNG」會直接喚起系統分享選單（選微信／LINE）；電腦端點「📋 電腦一鍵複製 PNG 圖片」後，切到微信／LINE 聊天框直接按 <code>⌘V</code>（Mac）或 <code>Ctrl+V</code>（Windows）即變成圖片送出！若瀏覽器安全限制 iframe 剪貼簿，系統會自動改為下載 PNG 供拖曳傳送。
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 4: Church Admin Console -->
+    <div id="tabAdmin" class="hidden">
+      <div class="card">
+        <h2>🔑 Google Drive 權限分配／回收＋自動寄送專屬指南（免開 Colab！）</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 10px;">
+          直接在網頁完成 Google Drive 最小權限開通（<code>forms/</code>、<code>PNCC_Weekly_Auto/</code> 唯讀＋<code>output/</code> 編輯、<code>PNCC_YouTube_Auth/</code>、<code>PNCC_Admin/</code>）並自動寄出附帶角色專屬操作短片與指南連結的歡迎信，全程寫入 <code>Drive_Audit_Log</code>。
+        </p>
+        <div class="row">
+          <div>
+            <label>目標同工 Google Email（選下方同工會自動帶入，或直接輸入新帳號）</label>
+            <input id="admDriveEmail" type="email" placeholder="coworker@gmail.com">
+          </div>
+          <div>
+            <label>指派 Google Drive 角色權限</label>
+            <select id="admDriveRole"></select>
+          </div>
+        </div>
+        <div style="margin:10px 0;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;">
+            <input id="admDriveSendEmail" type="checkbox" checked> 📧 同步寄送附帶該角色專屬指南與教學短片連結的歡迎信
+          </label>
+        </div>
+        <button class="btn" onclick="doAdminApplyDriveRole()">🔑 套用 Google Drive 權限</button>
+        <div id="admDriveMsg"></div>
+        <div id="admDriveWelcomeBox" class="hidden" style="margin-top:10px;">
+          <label>💬 個人微信／LINE 權限與指南通知文案（可一鍵複製貼給該同工）</label>
+          <textarea id="admDriveWelcomeText" rows="6"></textarea>
+          <button class="btn green" style="margin-top:6px;padding:6px 12px;font-size:13px;" onclick="copyBox('admDriveWelcomeText')">📋 一鍵複製貼到微信／LINE</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ 教會總管理員：調整同工服事意願與團契組長權限</h2>
+        <div class="row">
+          <div><label>選取同工</label><select id="admMemberSel" onchange="loadAdminMemberToForm()"></select></div>
+          <div>
+            <label>系統權限層級</label>
+            <select id="admSysRole">
+              <option value="member">👤 member（預設，僅見自己）</option>
+              <option value="group_leader">⭐ group_leader（團契／組織組長）</option>
+              <option value="ministry_leader">🍳 ministry_leader（事工負責人：含任務時間窗內跨團契排班支援同工！）</option>
+              <option value="admin">👑 admin（教會總管理員）</option>
+            </select>
+          </div>
+        </div>
+        <label>⭐ 指派此同工擔任負責人的團契／事工組（<strong>支援一人身兼多職</strong>：可同時複選多個團契＋多個事工，例如同時當「團契區長」＋「影音事工負責人」！）</label>
+        <div id="admLedGrid" class="check-grid"></div>
+        <label>🙌 修改此同工的服事意願（可複選）</label>
+        <div id="admMinGrid" class="check-grid"></div>
+        <label>🏘️ 修改此同工所屬團契（可複選）</label>
+        <div id="admGrpGrid" class="check-grid"></div>
+        <div style="margin-top:12px;">
+          <button class="btn green" onclick="doAdminSaveMember()">💾 儲存同工意願與層級權限</button>
+        </div>
+        <div id="admMemberMsg"></div>
+        <hr style="border:none;border-top:1px dashed #cbd5e1;margin:16px 0;">
+        <h3 style="font-size:15px;margin:0 0 8px;color:#9a3412;">🏖️ 代上方選取同工登記休假／臨時請假（適用長輩口頭請假或緊急狀況）</h3>
+        <div class="row">
+          <div><label>開始日期</label><input id="admVacStart" type="date"></div>
+          <div><label>結束日期</label><input id="admVacEnd" type="date"></div>
+          <div><label>原因／備註</label><input id="admVacReason" type="text" placeholder="例如：臨時生病請假／返鄉"></div>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn amber" onclick="doAdminAddVacationForMember()">🏖️ 代該同工設定休假並自動通知活動負責人</button>
+        </div>
+        <div id="admVacMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>➕ 動態新增團契／事工／製作任務項目（即時同步到全教會註冊表與權限綁定）</h2>
+        <div class="row">
+          <div>
+            <label>分類</label>
+            <select id="catType">
+              <option value="ministry">🙌 服事事工／製作任務 (ministry)</option>
+              <option value="fellowship">🏘️ 團契／組織 (fellowship)</option>
+            </select>
+          </div>
+          <div><label>名稱</label><input id="catName" type="text" placeholder="例如：短影音剪輯／姐妹團契"></div>
+          <div>
+            <label>所需 Google Drive 權限層級</label>
+            <select id="catDriveRole"></select>
+          </div>
+          <div><label>說明（選填）</label><input id="catDesc" type="text" placeholder="簡短說明"></div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn" onclick="doAddCatalog()">➕ 新增到系統事工清單</button></div>
+        <div id="catMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Dual-mode transport: works natively inside Google Apps Script AND as a standalone webpage
+// (iPhone Safari / Android Chrome / WeChat) with `credentials: 'omit'` to bypass multi-Google-account & ITP bugs!
+var DEFAULT_PNCC_API_URL = 'https://script.google.com/macros/s/AKfycbzz0BDMzZhFFgbGwnh5BIBObDRWwwFuigiVs1MgAf8QydMSAwmqvoXG2fyZik3ZRsJnjg/exec';
+(function initStandaloneApiAdapter() {
+  if (typeof window.google !== 'undefined' && window.google.script && window.google.script.run) return;
+  var qpApi = '';
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    qpApi = sp.get('api') || '';
+  } catch (e) {}
+  var apiUrl = qpApi || window.PNCC_API_URL || DEFAULT_PNCC_API_URL;
+  var METHODS = [
+    'sendLoginCode', 'verifyLoginCode', 'getPortalState', 'saveMyProfile',
+    'assignTask', 'sendGroupNotice', 'adminSaveMember', 'respondRosterSlot',
+    'adminAddCatalogItem', 'adminApplyDriveRoleWeb', 'initOrLoadMonthlyRoster',
+    'saveRosterDraftSlot', 'publishRosterForReviewWeb', 'addVacationWeb',
+    'cancelVacationWeb', 'resolveReassignmentWeb', 'markDocsSyncedWeb'
+  ];
+  function makeRunner(onOk, onErr) {
+    var runner = {
+      withSuccessHandler: function(fn) { return makeRunner(fn, onErr); },
+      withFailureHandler: function(fn) { return makeRunner(onOk, fn); }
+    };
+    METHODS.forEach(function(mName) {
+      runner[mName] = function() {
+        var args = Array.prototype.slice.call(arguments);
+        fetch(apiUrl, {
+          method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: mName, args: args })
+        })
+          .then(function(res) { return res.text(); })
+          .then(function(txt) {
+            var parsed;
+            try {
+              parsed = JSON.parse(txt);
+            } catch (parseErr) {
+              throw new Error('後端 API 尚未啟用最新 doPost() 版本（請管理員在 Apps Script 貼上最新版 Code.gs 並點 Manage deployments → New version → Deploy）。');
+            }
+            if (!parsed || parsed.ok === false) {
+              throw new Error((parsed && parsed.error) ? parsed.error : '伺服器回應異常，請稍後再試。');
+            }
+            if (onOk) onOk(parsed.data);
+          })
+          .catch(function(err) {
+            if (onErr) onErr(err instanceof Error ? err : new Error(String(err)));
+          });
+      };
+    });
+    return runner;
+  }
+  window.google = window.google || {};
+  window.google.script = { run: makeRunner(null, null) };
+})();
+
+var TOKEN = '';
+var STATE = null;
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function setMsg(id, html, cls) {
+  document.getElementById(id).innerHTML = html ? '<div class="msg ' + cls + '">' + html + '</div>' : '';
+}
+function copyBox(id) {
+  var el = document.getElementById(id);
+  el.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(el.value);
+  else document.execCommand('copy');
+  alert('✅ 已複製到剪貼簿，直接切到個人微信或 LINE 貼上即可！');
+}
+
+function doSendOtp() {
+  var email = document.getElementById('inpLoginEmail').value.trim();
+  setMsg('loginMsg', '⏳ 正在寄送驗證碼...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      setMsg('loginMsg', esc(r.message), 'ok');
+      document.getElementById('otpStep').classList.remove('hidden');
+    })
+    .withFailureHandler(function(e) { setMsg('loginMsg', '❌ ' + esc(e.message), 'err'); })
+    .sendLoginCode(email);
+}
+
+function doVerifyOtp() {
+  var email = document.getElementById('inpLoginEmail').value.trim();
+  var code = document.getElementById('inpOtp').value.trim();
+  setMsg('loginMsg', '⏳ 正在驗證...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      TOKEN = r.token;
+      STATE = r.state;
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('portalBox').classList.remove('hidden');
+      renderAll();
+    })
+    .withFailureHandler(function(e) { setMsg('loginMsg', '❌ ' + esc(e.message), 'err'); })
+    .verifyLoginCode(email, code);
+}
+
+function doLogout() {
+  TOKEN = ''; STATE = null;
+  document.getElementById('portalBox').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+  setMsg('loginMsg', '', '');
+}
+
+function showTab(name) {
+  ['me', 'leader', 'roster', 'admin'].forEach(function(t) {
+    var box = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+    var btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (box) box.classList.toggle('hidden', t !== name);
+    if (btn) btn.classList.toggle('active', t === name);
+  });
+  if (name === 'roster') {
+    renderMonthlyRosterTab();
+  }
+}
+
+function renderCheckGrid(containerId, items, selectedList) {
+  var sel = {};
+  (selectedList || []).forEach(function(x) { sel[x] = true; });
+  document.getElementById(containerId).innerHTML = items.map(function(it) {
+    var schedTag = it.scheduler_label ? ' <span style="font-size:11px;color:#64748b;">[安排人：' + esc(it.scheduler_label) + ']</span>' : '';
+    return '<label class="check-item"><input type="checkbox" value="' + esc(it.name) + '"' + (sel[it.name] ? ' checked' : '') + '>' +
+      '<span><strong>' + esc(it.name) + '</strong>' + schedTag + (it.description ? '<br><small style="color:#64748b;">' + esc(it.description) + '</small>' : '') + '</span></label>';
+  }).join('');
+}
+
+function getChecked(containerId) {
+  return Array.from(document.querySelectorAll('#' + containerId + ' input[type=checkbox]:checked')).map(function(c) { return c.value; });
+}
+
+function renderAll() {
+  var me = STATE.me;
+  var caps = STATE.capabilities || {
+    isAdmin: me.system_role === 'admin',
+    isLeader: me.system_role !== 'member' || (me.leader_of_groups && me.leader_of_groups.length > 0),
+    canEditRoster: me.system_role === 'admin' || me.system_role === 'ministry_leader',
+    ledFellowships: [],
+    ledMinistries: []
+  };
+  var hats = [];
+  if (caps.isAdmin) hats.push('<span class="pill" style="background:#fef3c7;color:#92400e;">👑 教會總管理員</span>');
+  if (caps.ledFellowships && caps.ledFellowships.length) {
+    hats.push('<span class="pill" style="background:#dbeafe;color:#1e40af;">⭐ 團契負責：' + esc(caps.ledFellowships.join('、')) + '</span>');
+  }
+  if (caps.ledMinistries && caps.ledMinistries.length) {
+    hats.push('<span class="pill" style="background:#ede9fe;color:#5b21b6;">🎛️ 事工負責：' + esc(caps.ledMinistries.join('、')) + '</span>');
+  }
+  if (me.ministries && me.ministries.length) {
+    hats.push('<span class="pill" style="background:#dcfce7;color:#166534;">🙌 服事參與：' + esc(me.ministries.join('、')) + '</span>');
+  }
+  if (!hats.length) hats.push('<span class="pill">👤 同工（僅見本人）</span>');
+  document.getElementById('userHeader').innerHTML =
+    '<div><strong>' + esc(me.name || '新註冊同工') + esc(me.title) + '</strong> (' + esc(me.email) + ')</div>' +
+    '<div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;">' + hats.join('') + '</div>';
+
+  document.getElementById('tabBtnLeader').classList.toggle('hidden', !caps.isLeader);
+  document.getElementById('tabBtnRoster').classList.toggle('hidden', !caps.canEditRoster);
+  document.getElementById('tabBtnAdmin').classList.toggle('hidden', !caps.isAdmin);
+
+  var openReassignCount = (STATE.reassignmentQueue || []).filter(function(r) {
+    return r.status === 'open' || r.docs_sync_status === 'needs_doc_update';
+  }).length;
+  document.getElementById('tabBtnLeader').innerHTML =
+    '👥 團契／小組管理與派工' + (openReassignCount ? ' <span style="background:#dc2626;color:#fff;padding:1px 7px;border-radius:999px;font-size:11px;margin-left:4px;">🚨 ' + openReassignCount + '</span>' : '');
+
+  // Tab 1: My Profile
+  document.getElementById('meName').value = me.name || '';
+  document.getElementById('meTitle').value = me.title || '';
+  document.getElementById('mePref').value = me.preferred_contact || 'Email';
+  document.getElementById('mePhone').value = me.phone || '';
+  document.getElementById('meWechat').value = me.wechat || '';
+  document.getElementById('meLine').value = me.line_id || '';
+  document.getElementById('meAvail').value = me.availability_notes || '';
+
+  var activeFels = STATE.catalog.filter(function(c) { return c.category === 'fellowship' && c.active; });
+  var activeMins = STATE.catalog.filter(function(c) { return c.category === 'ministry' && c.active; });
+  renderCheckGrid('meGroupsGrid', activeFels, me.groups);
+  renderCheckGrid('meMinistriesGrid', activeMins, me.ministries);
+
+  // My Active Vacations
+  var myVacs = STATE.myVacations || [];
+  document.getElementById('myVacationsBox').innerHTML = myVacs.length
+    ? '<table><tr><th>不可服事日期</th><th>時段</th><th>原因</th><th>操作</th></tr>' +
+      myVacs.map(function(v) {
+        var tTxt = (v.start_time && v.end_time) ? (v.start_time + '–' + v.end_time) : '全天';
+        return '<tr><td><strong>' + esc(v.start_date) + ' ～ ' + esc(v.end_date) + '</strong></td><td>' + esc(tTxt) + '</td><td>' + esc(v.reason || '—') + '</td>' +
+          '<td><button class="btn gray" style="padding:4px 10px;font-size:12px;" onclick="doCancelVacation(\'' + esc(v.vacation_id) + '\')">❌ 取消休假</button></td></tr>';
+      }).join('') + '</table>'
+    : '<p style="font-size:13px;color:#64748b;">目前未設定任何休假／不可服事時段。</p>';
+
+  // My Monthly Roster Confirmation Cards
+  var rSlots = STATE.myRosterSlots || [];
+  var stLabels = { pending: '⏳ 待您確認', confirmed: '✅ 您已同意', change_requested: '💬 已提意見待調班', admin_confirmed: '✅ 專人已代簽確認' };
+  document.getElementById('myRosterBox').innerHTML = rSlots.length
+    ? rSlots.map(function(s, idx) {
+        var dtLbl = s.date_iso === 'MONTH' ? (s.year_month + ' 全月') : s.date_iso;
+        return '<div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:8px 0;background:#f8fafc;">' +
+          '<div><strong>' + esc(dtLbl) + ' · ' + esc(s.role_label) + '</strong>（' + esc(s.assignee_names) + '） — <span class="pill">' + (stLabels[s.status] || s.status) + '</span></div>' +
+          (s.feedback_note ? '<div style="font-size:12px;color:#9a3412;margin-top:4px;">備註：' + esc(s.feedback_note) + '</div>' : '') +
+          '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<button class="btn green" style="padding:5px 12px;font-size:12.5px;" onclick="doRespondRoster(' + idx + ',\'confirmed\')">✅ 同意接受</button>' +
+          '<input id="rfb_' + idx + '" type="text" placeholder="若時間衝突或需調班，請填寫建議（例如：可與12/27交換）" style="max-width:340px;padding:5px 8px;font-size:12.5px;">' +
+          '<button class="btn amber" style="padding:5px 12px;font-size:12.5px;" onclick="doRespondRoster(' + idx + ',\'change_requested\')">💬 提出意見／申請調班</button>' +
+          '</div></div>';
+      }).join('')
+    : '<p style="font-size:13px;color:#64748b;">目前尚無待您確認的月度排班草稿。</p>';
+
+  // My Tasks & Notices
+  var guideBase = 'https://zigzagyc.github.io/pncc-weekly-guide/guides/';
+  document.getElementById('myTasksBox').innerHTML = STATE.myTasks.length
+    ? '<table><tr><th>日期</th><th>時段</th><th>組別／任務類型</th><th>任務</th><th>操作工具與指南</th><th>備註</th></tr>' +
+      STATE.myTasks.map(function(t) {
+        var rKey = t.required_drive_role || '';
+        if (!rKey) {
+          var cItem = (STATE.catalog || []).find(function(c) { return c.name === t.group_name; });
+          rKey = (cItem && cItem.suggested_drive_role) || 'form_filler';
+        }
+        var dDef = (STATE.driveRoleDefs || {})[rKey];
+        var toolHtml = dDef
+          ? '<a href="' + guideBase + esc(dDef.guideSlug) + '.html" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;">📖 操作指南</a><br><small style="color:#64748b;">' + esc(dDef.colabName || '') + '</small>'
+          : '—';
+        return '<tr><td>' + esc(t.date_iso) + '</td><td>' + esc(t.start_time) + '–' + esc(t.end_time) + '</td><td>' + esc(t.group_name) + '</td><td><strong>' + esc(t.task_title) + '</strong></td><td>' + toolHtml + '</td><td>' + esc(t.notes) + '</td></tr>';
+      }).join('') + '</table>'
+    : '<p style="font-size:13px;color:#64748b;">目前尚未有指派給您的服事任務。</p>';
+
+  document.getElementById('myNoticesBox').innerHTML = STATE.notices.length
+    ? STATE.notices.map(function(n) {
+        return '<div style="padding:8px 10px;border-left:4px solid #0284c7;background:#f8fafc;margin:6px 0;border-radius:6px;font-size:13px;">' +
+          '<strong>[' + esc(n.target_group) + '] ' + esc(n.title) + '</strong><br>' + esc(n.body) + '</div>';
+      }).join('')
+    : '<p style="font-size:13px;color:#64748b;">暫無最新通知。</p>';
+
+  // Tab 2: Leader
+  if (caps.isLeader) {
+    var vacByEmail = {};
+    (STATE.visibleVacations || []).forEach(function(v) {
+      var k = (v.member_email || '').trim().toLowerCase();
+      if (!vacByEmail[k]) vacByEmail[k] = [];
+      vacByEmail[k].push(v.start_date + '~' + v.end_date + (v.reason ? '(' + v.reason + ')' : ''));
+    });
+
+    var tbl = '<tr><th>姓名與 Email</th><th>電話</th><th>個人微信 / LINE</th><th>所屬團契</th><th>服事意願／近期休假與派工</th></tr>' +
+      STATE.visibleMembers.map(function(m) {
+        var tempBadge = m.is_temp_window_access
+          ? '<br><span style="background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:8px;font-size:11px;font-weight:bold;">📅 任務時間窗臨時可見：' + esc((m.temp_assigned_notes || []).join('；')) + '</span>'
+          : (m.temp_assigned_notes && m.temp_assigned_notes.length ? '<br><small style="color:#0369a1;">📅 近期派工：' + esc(m.temp_assigned_notes.join('；')) + '</small>' : '');
+        var vacs = vacByEmail[m.email] || [];
+        var vacBadge = vacs.length
+          ? '<br><span style="background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:8px;font-size:11px;font-weight:bold;">🏖️ 不可服事：' + esc(vacs.join('；')) + '</span>'
+          : '';
+        return '<tr><td><strong>' + esc(m.name) + esc(m.title) + '</strong><br><small>' + esc(m.email) + '</small></td>' +
+          '<td>' + esc(m.phone) + '</td><td>' + esc(m.wechat) + (m.line_id ? ' / ' + esc(m.line_id) : '') + '</td>' +
+          '<td>' + esc(m.groups.join('、')) + '</td><td>' + esc(m.ministries.join('、')) + vacBadge + tempBadge + '</td></tr>';
+      }).join('');
+    document.getElementById('leaderMembersTbl').innerHTML = tbl;
+
+    renderReassignmentQueue();
+
+    var allGroupNames = STATE.catalog.filter(function(c) { return c.active; }).map(function(c) { return c.name; });
+    var manageable = me.system_role === 'admin' ? allGroupNames : me.leader_of_groups;
+    document.getElementById('tskGroup').innerHTML = manageable.map(function(g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
+    document.getElementById('ntcGroup').innerHTML = (me.system_role === 'admin' ? ['全教會'].concat(manageable) : manageable)
+      .map(function(g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
+    document.getElementById('tskAssignee').innerHTML = STATE.visibleMembers
+      .map(function(m) {
+        var vTag = (vacByEmail[m.email] && vacByEmail[m.email].length) ? ' [🏖️ 有休假紀錄]' : '';
+        return '<option value="' + esc(m.email) + '">' + esc(m.name + m.title) + ' (' + esc(m.email) + ')' + vTag + '</option>';
+      }).join('');
+    var agWrap = document.getElementById('tskAutoGrantWrap');
+    if (agWrap) agWrap.classList.toggle('hidden', !caps.isAdmin);
+    updateTaskPrivilegeHint();
+  }
+
+  // Tab 3: Monthly Worship Roster (admin, ministry_leader, or worship ministry leader)
+  if (caps.canEditRoster) {
+    populateRosterHelpers();
+    renderMonthlyRosterTab();
+  }
+
+  // Tab 4: Admin
+  if (me.system_role === 'admin') {
+    document.getElementById('admMemberSel').innerHTML = STATE.visibleMembers
+      .map(function(m) { return '<option value="' + esc(m.email) + '">' + esc(m.name + m.title) + ' — ' + esc(m.email) + ' [' + esc(m.system_role) + ']</option>'; }).join('');
+    var dDefs = STATE.driveRoleDefs || {};
+    var roleOpts = Object.keys(dDefs).map(function(k) {
+      return '<option value="' + esc(k) + '">' + esc(dDefs[k].label) + '</option>';
+    });
+    if (document.getElementById('catDriveRole')) {
+      document.getElementById('catDriveRole').innerHTML = roleOpts.join('');
+    }
+    roleOpts.push('<option value="REVOKE_ALL">🚫 一鍵回收該帳號所有 PNCC 資料夾權限</option>');
+    document.getElementById('admDriveRole').innerHTML = roleOpts.join('');
+    loadAdminMemberToForm();
+  }
+}
+
+function loadAdminMemberToForm() {
+  var em = document.getElementById('admMemberSel').value;
+  var m = STATE.visibleMembers.find(function(x) { return x.email === em; });
+  if (!m) return;
+  document.getElementById('admDriveEmail').value = m.email || '';
+  document.getElementById('admSysRole').value = m.system_role || 'member';
+  var activeAll = STATE.catalog.filter(function(c) { return c.active; });
+  var activeFels = activeAll.filter(function(c) { return c.category === 'fellowship'; });
+  var activeMins = activeAll.filter(function(c) { return c.category === 'ministry'; });
+  renderCheckGrid('admLedGrid', activeAll, m.leader_of_groups);
+  renderCheckGrid('admMinGrid', activeMins, m.ministries);
+  renderCheckGrid('admGrpGrid', activeFels, m.groups);
+}
+
+function doSaveMe() {
+  setMsg('meMsg', '⏳ 正在儲存...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) { STATE = r.state; renderAll(); setMsg('meMsg', esc(r.message), 'ok'); })
+    .withFailureHandler(function(e) { setMsg('meMsg', '❌ ' + esc(e.message), 'err'); })
+    .saveMyProfile(TOKEN, {
+      name: document.getElementById('meName').value,
+      title: document.getElementById('meTitle').value,
+      preferred_contact: document.getElementById('mePref').value,
+      phone: document.getElementById('mePhone').value,
+      wechat: document.getElementById('meWechat').value,
+      line_id: document.getElementById('meLine').value,
+      groups: getChecked('meGroupsGrid'),
+      ministries: getChecked('meMinistriesGrid'),
+      availability_notes: document.getElementById('meAvail').value
+    });
+}
+
+function updateTaskPrivilegeHint() {
+  var box = document.getElementById('tskPrivHint');
+  var sel = document.getElementById('tskGroup');
+  if (!box || !sel || !STATE) return;
+  var gName = sel.value;
+  var cat = (STATE.catalog || []).find(function(c) { return c.name === gName; });
+  var rKey = (cat && cat.suggested_drive_role) || 'form_filler';
+  var dDef = (STATE.driveRoleDefs || {})[rKey];
+  if (!dDef) { box.innerHTML = ''; return; }
+  var guideUrl = 'https://zigzagyc.github.io/pncc-weekly-guide/guides/' + dDef.guideSlug + '.html';
+  box.innerHTML =
+    '<div class="msg ok" style="margin:4px 0 8px;background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;font-size:12.5px;">' +
+    '🔑 <strong>此任務對應權限：</strong>' + esc(dDef.label) + '<br>' +
+    '🛠️ <strong>對應工具：</strong>' + esc(dDef.colabName || '') +
+    ' &nbsp;|&nbsp; <a href="' + guideUrl + '" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:800;">📖 查看該角色操作指南與教學短片</a>' +
+    '</div>';
+}
+
+function doAssignTask() {
+  setMsg('tskMsg', '⏳ 正在檢查休假／時間衝突並指派任務...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      var warnHtml = (r.conflicts || []).map(function(c) { return '<div>' + esc(c.message) + '</div>'; }).join('');
+      if (!r.ok && r.blocked_by_conflict) {
+        setMsg('tskMsg', warnHtml + '<div style="margin-top:6px;"><strong>' + esc(r.message) + '</strong></div>', 'warn');
+        return;
+      }
+      STATE = r.state;
+      renderAll();
+      setMsg('tskMsg', esc(r.message) + (warnHtml ? '<div style="margin-top:6px;">' + warnHtml + '</div>' : ''), warnHtml ? 'warn' : 'ok');
+      document.getElementById('tskWechatText').value = r.wechatDraft || '';
+      document.getElementById('tskWechatBox').classList.remove('hidden');
+      document.getElementById('tskOverride').checked = false;
+    })
+    .withFailureHandler(function(e) { setMsg('tskMsg', '❌ ' + esc(e.message), 'err'); })
+    .assignTask(TOKEN, {
+      group_name: document.getElementById('tskGroup').value,
+      assignee_email: document.getElementById('tskAssignee').value,
+      task_title: document.getElementById('tskTitle').value,
+      date_iso: document.getElementById('tskDate').value,
+      start_time: document.getElementById('tskStart').value,
+      end_time: document.getElementById('tskEnd').value,
+      notes: document.getElementById('tskNotes').value,
+      send_email: document.getElementById('tskEmail').checked,
+      auto_grant_drive_role: document.getElementById('tskAutoGrant') ? document.getElementById('tskAutoGrant').checked : false,
+      allow_overlap: document.getElementById('tskOverride').checked
+    });
+}
+
+function doSendNotice() {
+  setMsg('ntcMsg', '⏳ 正在發布通知...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state; renderAll();
+      setMsg('ntcMsg', esc(r.message), 'ok');
+      document.getElementById('ntcWechatText').value = r.wechatDraft || '';
+      document.getElementById('ntcWechatBox').classList.remove('hidden');
+    })
+    .withFailureHandler(function(e) { setMsg('ntcMsg', '❌ ' + esc(e.message), 'err'); })
+    .sendGroupNotice(TOKEN, {
+      target_group: document.getElementById('ntcGroup').value,
+      assigned_date: document.getElementById('ntcDate').value,
+      title: document.getElementById('ntcTitle').value,
+      body: document.getElementById('ntcBody').value,
+      send_email: document.getElementById('ntcEmail').checked
+    });
+}
+
+function doAdminSaveMember() {
+  var em = document.getElementById('admMemberSel').value;
+  var cur = STATE.visibleMembers.find(function(x) { return x.email === em; });
+  if (!cur) return;
+  setMsg('admMemberMsg', '⏳ 正在更新...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) { STATE = r.state; renderAll(); setMsg('admMemberMsg', esc(r.message), 'ok'); })
+    .withFailureHandler(function(e) { setMsg('admMemberMsg', '❌ ' + esc(e.message), 'err'); })
+    .adminSaveMember(TOKEN, {
+      email: cur.email,
+      name: cur.name,
+      title: cur.title,
+      phone: cur.phone,
+      wechat: cur.wechat,
+      line_id: cur.line_id,
+      preferred_contact: cur.preferred_contact,
+      availability_notes: cur.availability_notes,
+      status: cur.status,
+      system_role: document.getElementById('admSysRole').value,
+      leader_of_groups: getChecked('admLedGrid'),
+      ministries: getChecked('admMinGrid'),
+      groups: getChecked('admGrpGrid')
+    });
+}
+
+function doRespondRoster(idx, decision) {
+  var s = (STATE.myRosterSlots || [])[idx];
+  if (!s) return;
+  var noteEl = document.getElementById('rfb_' + idx);
+  var note = noteEl ? noteEl.value.trim() : '';
+  if (decision === 'change_requested' && !note) {
+    setMsg('myRosterMsg', '⚠️ 提出意見或申請調班時，請先在輸入框簡述原因或希望對調的日期！', 'warn');
+    return;
+  }
+  setMsg('myRosterMsg', '⏳ 正在送出確認結果...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) { STATE = r.state; renderAll(); setMsg('myRosterMsg', esc(r.message), 'ok'); })
+    .withFailureHandler(function(e) { setMsg('myRosterMsg', '❌ ' + esc(e.message), 'err'); })
+    .respondRosterSlot(TOKEN, {
+      year_month: s.year_month,
+      date_iso: s.date_iso,
+      role_key: s.role_key,
+      decision: decision,
+      feedback_note: note
+    });
+}
+
+function doAddCatalog() {
+  setMsg('catMsg', '⏳ 正在新增項目...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state; renderAll();
+      document.getElementById('catName').value = '';
+      document.getElementById('catDesc').value = '';
+      setMsg('catMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('catMsg', '❌ ' + esc(e.message), 'err'); })
+    .adminAddCatalogItem(TOKEN, {
+      category: document.getElementById('catType').value,
+      name: document.getElementById('catName').value,
+      suggested_drive_role: document.getElementById('catDriveRole') ? document.getElementById('catDriveRole').value : 'form_filler',
+      description: document.getElementById('catDesc').value
+    });
+}
+
+// ==============================================================================
+// Full-Web Google Drive Permission Handler (Admin)
+// ==============================================================================
+function doAdminApplyDriveRole() {
+  var em = document.getElementById('admDriveEmail').value.trim();
+  var roleKey = document.getElementById('admDriveRole').value;
+  if (!em || em.indexOf('@') === -1) {
+    setMsg('admDriveMsg', '⚠️ 請先輸入有效的同工 Google Email！', 'warn');
+    return;
+  }
+  if (roleKey === 'REVOKE_ALL' && !confirm('確定要回收 ' + em + ' 對所有 PNCC 資料夾的 Google Drive 權限嗎？')) {
+    return;
+  }
+  setMsg('admDriveMsg', '⏳ 正在套用 Google Drive 最小權限並寫入稽核日誌...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      var logHtml = (r.logs || []).map(function(l) { return '<div>' + esc(l) + '</div>'; }).join('');
+      setMsg('admDriveMsg', '<strong>' + esc(r.message) + '</strong><div style="margin-top:6px;font-size:12px;">' + logHtml + '</div>', 'ok');
+      document.getElementById('admDriveWelcomeText').value = r.welcomeText || '';
+      document.getElementById('admDriveWelcomeBox').classList.remove('hidden');
+    })
+    .withFailureHandler(function(e) { setMsg('admDriveMsg', '❌ ' + esc(e.message), 'err'); })
+    .adminApplyDriveRoleWeb(TOKEN, {
+      email: em,
+      drive_role: roleKey,
+      send_welcome_email: document.getElementById('admDriveSendEmail').checked
+    });
+}
+
+// ==============================================================================
+// Full-Web Monthly 8-Role Sunday Worship Roster + HTML5 Canvas PNG Share
+// ==============================================================================
+var SELECTED_ROSTER_KEY = '';
+var LAST_ROSTER_CONFLICTS = [];
+
+function _defaultYearMonth() {
+  var slots = (STATE && STATE.allRosterSlots) || [];
+  if (slots.length) {
+    var months = Array.from(new Set(slots.map(function(s) { return s.year_month; }).filter(Boolean))).sort();
+    if (months.length) return months[months.length - 1];
+  }
+  var now = new Date();
+  var nextM = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  return nextM.getFullYear() + '-' + ('0' + (nextM.getMonth() + 1)).slice(-2);
+}
+
+function populateRosterHelpers() {
+  var mInput = document.getElementById('rstMonth');
+  if (mInput && !mInput.dataset.inited) {
+    mInput.value = _defaultYearMonth();
+    mInput.dataset.inited = '1';
+  }
+  var roles = (STATE && STATE.worshipRoles) || [];
+  document.getElementById('rstEditRole').innerHTML = roles.map(function(r) {
+    return '<option value="' + esc(r.key) + '">' + esc(r.label) + '</option>';
+  }).join('');
+  var dl = document.getElementById('rstMembersDatalist');
+  if (dl && STATE && STATE.visibleMembers) {
+    dl.innerHTML = STATE.visibleMembers.map(function(m) {
+      return '<option value="' + esc((m.name || '') + (m.title || '')) + '"></option>';
+    }).join('');
+  }
+}
+
+function getMonthRosterSlots() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  return ((STATE && STATE.allRosterSlots) || []).filter(function(s) { return s.year_month === ym; });
+}
+
+function _formatUsDate(iso) {
+  var p = String(iso || '').split('-');
+  if (p.length !== 3) return iso;
+  return parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + '/' + p[0];
+}
+
+function _stripTitleClient(name) {
+  var s = String(name || '').trim();
+  var sufs = ['牧師', '長老', '傳道', '執事', '師母', '博士', '老師', '弟兄', '姊妹', '姐妹'];
+  for (var i = 0; i < sufs.length; i++) {
+    if (s.length > sufs[i].length && s.slice(-sufs[i].length) === sufs[i]) {
+      return s.slice(0, -sufs[i].length).trim();
+    }
+  }
+  return s;
+}
+
+function _parseHHMMClient(s) {
+  var m = String(s || '').match(/(\d{1,2}):(\d{2})/);
+  return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : -1;
+}
+
+function computeClientRosterConflicts(slots) {
+  var roleMap = {};
+  ((STATE && STATE.worshipRoles) || []).forEach(function(r) { roleMap[r.key] = r; });
+  var byDate = {};
+  slots.forEach(function(s) {
+    if (s.date_iso === 'MONTH' || s.status === 'na' || !String(s.assignee_names || '').trim()) return;
+    if (!byDate[s.date_iso]) byDate[s.date_iso] = [];
+    byDate[s.date_iso].push(s);
+  });
+  var out = [];
+  var allVacs = (STATE && STATE.visibleVacations) || [];
+  Object.keys(byDate).sort().forEach(function(dIso) {
+    byDate[dIso].forEach(function(s) {
+      var sEmails = String(s.assignee_emails || '').split(/[;,；，|]+/).map(function(x) { return x.trim().toLowerCase(); }).filter(Boolean);
+      var sBases = String(s.assignee_names || '').split(/[,，、/／;；]+/).map(function(x) { return _stripTitleClient(x.replace(/\s+/g, '')); }).filter(Boolean);
+      allVacs.forEach(function(v) {
+        if (!v || v.status === 'cancelled' || dIso < v.start_date || dIso > v.end_date) return;
+        var vEm = (v.member_email || '').trim().toLowerCase();
+        var vBase = _stripTitleClient((v.member_name || '').replace(/\s+/g, ''));
+        if ((vEm && sEmails.indexOf(vEm) !== -1) || (vBase && sBases.indexOf(vBase) !== -1)) {
+          out.push({
+            severity: 'overlap',
+            message: '🏖️ 【休假衝突】' + dIso + '：' + (v.member_name || vEm) + ' 已請假（' + v.start_date + '～' + v.end_date + '），無法承擔「' + s.role_label + '」，請改派替補！'
+          });
+        }
+      });
+    });
+    var pr = {};
+    byDate[dIso].forEach(function(s) {
+      var r = roleMap[s.role_key] || {};
+      String(s.assignee_names || '').split(/[,，、/／;；]+/).forEach(function(raw) {
+        var base = _stripTitleClient(raw.replace(/\s+/g, ''));
+        if (!base || base.toUpperCase() === 'NA') return;
+        if (!pr[base]) pr[base] = [];
+        pr[base].push({ label: s.role_label, start: r.start || '', end: r.end || '' });
+      });
+    });
+    Object.keys(pr).forEach(function(p) {
+      var arr = pr[p];
+      if (arr.length < 2) return;
+      for (var i = 0; i < arr.length; i++) {
+        for (var j = i + 1; j < arr.length; j++) {
+          var a = arr[i], b = arr[j];
+          var a0 = _parseHHMMClient(a.start), a1 = _parseHHMMClient(a.end);
+          var b0 = _parseHHMMClient(b.start), b1 = _parseHHMMClient(b.end);
+          if (a0 >= 0 && b0 >= 0) {
+            if (a0 < b1 && b0 < a1) {
+              out.push({ severity: 'overlap', message: '🔴 【嚴重時間衝突】' + dIso + '：' + p + ' 同時被排在「' + a.label + ' (' + a.start + '–' + a.end + ')」與「' + b.label + ' (' + b.start + '–' + b.end + ')」' });
+            } else {
+              out.push({ severity: 'same_day_multi', message: 'ℹ️ 【同日兼任（時段錯開可行）】' + dIso + '：' + p + ' 同時承擔「' + a.label + '」與「' + b.label + '」' });
+            }
+          }
+        }
+      }
+    });
+  });
+  return out;
+}
+
+function renderMonthlyRosterTab() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  var slots = getMonthRosterSlots();
+  var gridWrap = document.getElementById('rstGridWrap');
+  var statusBar = document.getElementById('rstStatusBar');
+  var conflictBox = document.getElementById('rstConflictBox');
+
+  if (!slots.length) {
+    statusBar.innerHTML = '<div class="msg warn">尚未建立 <strong>' + esc(ym) + '</strong> 月度排班草稿，請點上方「📂 載入／起草該月排班」立即初始化（自動帶入該月所有主日與第一主日聖餐標記）。</div>';
+    conflictBox.innerHTML = '';
+    gridWrap.innerHTML = '';
+    document.getElementById('rstEditDate').innerHTML = '';
+    renderRosterCanvasPng();
+    return;
+  }
+
+  var sundays = Array.from(new Set(slots.filter(function(s) { return s.date_iso !== 'MONTH'; }).map(function(s) { return s.date_iso; }))).sort();
+  var dateOpts = sundays.map(function(d) { return '<option value="' + esc(d) + '">' + esc(_formatUsDate(d)) + ' (' + esc(d) + ')</option>'; });
+  dateOpts.push('<option value="MONTH">' + esc(ym) + ' 全月（網頁及幻燈片支持）</option>');
+  var prevDate = document.getElementById('rstEditDate').value;
+  document.getElementById('rstEditDate').innerHTML = dateOpts.join('');
+  if (prevDate && (sundays.indexOf(prevDate) !== -1 || prevDate === 'MONTH')) {
+    document.getElementById('rstEditDate').value = prevDate;
+  }
+
+  // Progress counts
+  var confirmed = 0, pending = 0, changed = 0, unfilled = 0;
+  slots.forEach(function(s) {
+    if (s.status === 'na') return;
+    if (!String(s.assignee_names || '').trim()) unfilled++;
+    else if (s.status === 'confirmed' || s.status === 'admin_confirmed') confirmed++;
+    else if (s.status === 'change_requested') changed++;
+    else pending++;
+  });
+  var totalActive = confirmed + pending + changed + unfilled;
+  var allDone = totalActive > 0 && confirmed === totalActive;
+  statusBar.innerHTML =
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;">' +
+    '<span class="st-chip st-confirmed">✅ 已確認：' + confirmed + ' / ' + totalActive + '</span>' +
+    '<span class="st-chip st-pending">⏳ 待確認：' + pending + '</span>' +
+    (changed ? '<span class="st-chip st-change">💬 提意見／調班：' + changed + '</span>' : '') +
+    (unfilled ? '<span class="st-chip st-na">⬜ 待填寫：' + unfilled + '</span>' : '') +
+    (allDone ? '<span class="st-chip st-confirmed" style="border:1.5px solid #16a34a;">🎉 全員已確認完畢！可立即分享 PNG 到微信群！</span>' : '') +
+    '</div>';
+
+  var conflicts = computeClientRosterConflicts(slots);
+  LAST_ROSTER_CONFLICTS = conflicts;
+  conflictBox.innerHTML = conflicts.length
+    ? '<div class="msg ' + (conflicts.some(function(c) { return c.severity === 'overlap'; }) ? 'err' : 'warn') + '">' +
+      conflicts.map(function(c) { return '<div>' + esc(c.message) + '</div>'; }).join('') + '</div>'
+    : '';
+
+  // Map lookup
+  var byKey = {};
+  slots.forEach(function(s) { byKey[s.date_iso + '|' + s.role_key] = s; });
+
+  var isCommunionDay = function(dIso) {
+    var s1 = byKey[dIso + '|communion_prep'];
+    var s2 = byKey[dIso + '|communion_servers'];
+    return (s1 && s1.status !== 'na') || (s2 && s2.status !== 'na');
+  };
+
+  var badgeHtml = function(s) {
+    if (!s || s.status === 'na') return '<span class="st-chip st-na">NA</span>';
+    if (!String(s.assignee_names || '').trim()) return '<span class="st-chip st-na">待填寫</span>';
+    if (s.status === 'confirmed') return '<span class="st-chip st-confirmed">✅ 已同意</span>';
+    if (s.status === 'admin_confirmed') return '<span class="st-chip st-confirmed">✅ 代簽</span>';
+    if (s.status === 'change_requested') return '<span class="st-chip st-change">💬 ' + esc(s.feedback_note || '需調班') + '</span>';
+    return '<span class="st-chip st-pending">⏳ 待確認</span>';
+  };
+
+  var roles = ((STATE && STATE.worshipRoles) || []).filter(function(r) { return !r.monthly_shared; });
+  var html = '<table class="roster-grid"><thead><tr><th>時間</th>';
+  sundays.forEach(function(dIso) {
+    html += '<th>' + esc(_formatUsDate(dIso)) + (isCommunionDay(dIso) ? '<br><small style="font-weight:600;color:#fde68a;">（聖餐主日）</small>' : '') + '</th>';
+  });
+  html += '</tr></thead><tbody>';
+
+  roles.forEach(function(r) {
+    html += '<tr><td class="role-col">' + esc(r.label) + '</td>';
+    sundays.forEach(function(dIso) {
+      var k = dIso + '|' + r.key;
+      var s = byKey[k];
+      var txt = s && s.status === 'na' ? 'NA' : (s && s.assignee_names ? s.assignee_names : '—');
+      var selCls = SELECTED_ROSTER_KEY === k ? ' selected' : '';
+      html += '<td class="roster-cell' + selCls + '" onclick="selectRosterCell(\'' + esc(dIso) + '\',\'' + esc(r.key) + '\')">' +
+        '<div><strong>' + esc(txt) + '</strong></div><div>' + badgeHtml(s) + '</div></td>';
+    });
+    html += '</tr>';
+  });
+
+  var footSlot = byKey['MONTH|web_slides'];
+  var footSel = SELECTED_ROSTER_KEY === 'MONTH|web_slides' ? ' selected' : '';
+  html += '<tr><td class="roster-cell' + footSel + '" colspan="' + (sundays.length + 1) + '" style="background:#f8fafc;" onclick="selectRosterCell(\'MONTH\',\'web_slides\')">' +
+    '<strong>網頁及幻燈片支持：' + esc(footSlot && footSlot.assignee_names ? footSlot.assignee_names : '（點擊填寫）') + '</strong> &nbsp; ' + badgeHtml(footSlot) + '</td></tr>';
+  html += '</tbody></table>';
+  gridWrap.innerHTML = html;
+
+  renderRosterCanvasPng();
+}
+
+function selectRosterCell(dateIso, roleKey) {
+  SELECTED_ROSTER_KEY = dateIso + '|' + roleKey;
+  document.getElementById('rstEditDate').value = dateIso;
+  document.getElementById('rstEditRole').value = roleKey;
+  syncEditorFromDropdowns();
+  renderMonthlyRosterTab();
+}
+
+function syncEditorFromDropdowns() {
+  var dIso = document.getElementById('rstEditDate').value;
+  var rKey = document.getElementById('rstEditRole').value;
+  if (rKey === 'web_slides') {
+    dIso = 'MONTH';
+    document.getElementById('rstEditDate').value = 'MONTH';
+  }
+  var slots = getMonthRosterSlots();
+  var found = slots.find(function(s) { return s.date_iso === dIso && s.role_key === rKey; });
+  if (!found) return;
+  document.getElementById('rstEditNames').value = found.status === 'na' ? 'NA' : (found.assignee_names || '');
+  document.getElementById('rstEditEmails').value = found.assignee_emails || '';
+  document.getElementById('rstEditNote').value = found.feedback_note || '';
+  document.getElementById('rstProxyConfirm').checked = found.status === 'admin_confirmed';
+}
+
+function doLoadMonthlyRoster() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  if (!ym) { setMsg('rstMsg', '⚠️ 請先選擇月份！', 'warn'); return; }
+  setMsg('rstMsg', '⏳ 正在載入／初始化 ' + esc(ym) + ' 月度主日排班...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('rstMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('rstMsg', '❌ ' + esc(e.message), 'err'); })
+    .initOrLoadMonthlyRoster(TOKEN, ym, null);
+}
+
+function doSaveRosterSlot() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  var dIso = document.getElementById('rstEditDate').value;
+  var rKey = document.getElementById('rstEditRole').value;
+  if (rKey === 'web_slides') dIso = 'MONTH';
+  setMsg('rstMsg', '⏳ 正在儲存排班格並重繪排班圖...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      SELECTED_ROSTER_KEY = dIso + '|' + rKey;
+      renderAll();
+      setMsg('rstMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('rstMsg', '❌ ' + esc(e.message), 'err'); })
+    .saveRosterDraftSlot(TOKEN, {
+      year_month: ym,
+      date_iso: dIso,
+      role_key: rKey,
+      assignee_names: document.getElementById('rstEditNames').value,
+      assignee_emails: document.getElementById('rstEditEmails').value,
+      feedback_note: document.getElementById('rstEditNote').value,
+      notify_changed: document.getElementById('rstNotifyChanged').checked,
+      proxy_confirm: document.getElementById('rstProxyConfirm').checked
+    });
+}
+
+function doPublishRoster() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  if (!confirm('確定發佈 ' + ym + ' 排班草稿，並寄確認信給所有尚未確認的同工嗎？')) return;
+  setMsg('rstMsg', '⏳ 正在寄出確認信給待確認同工...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('rstMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('rstMsg', '❌ ' + esc(e.message), 'err'); })
+    .publishRosterForReviewWeb(TOKEN, ym, true);
+}
+
+function renderRosterCanvasPng() {
+  var canvas = document.getElementById('rosterCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  var slots = getMonthRosterSlots();
+  var theme = (document.getElementById('rstTheme') && document.getElementById('rstTheme').value) || 'dark';
+  var isDark = theme === 'dark';
+
+  var sundays = Array.from(new Set(slots.filter(function(s) { return s.date_iso !== 'MONTH'; }).map(function(s) { return s.date_iso; }))).sort();
+  var roles = ((STATE && STATE.worshipRoles) || []).filter(function(r) { return !r.monthly_shared; });
+  var byKey = {};
+  slots.forEach(function(s) { byKey[s.date_iso + '|' + s.role_key] = s; });
+
+  var W = 1440;
+  var padX = 48, padY = 56;
+  var rowH = 68;
+  var totalRows = 1 + roles.length + 1; // header + 7 sunday roles + footer
+  var H = padY * 2 + rowH * totalRows;
+  canvas.width = W;
+  canvas.height = H;
+
+  // Background
+  ctx.fillStyle = isDark ? '#000000' : '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle decorative outer grid lines (dark theme aesthetic matching PNCC sample)
+  ctx.strokeStyle = isDark ? '#1e293b' : '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (var gx = padX; gx <= W; gx += 180) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+  }
+  for (var gy = padY; gy <= H; gy += rowH) {
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+  }
+
+  if (!sundays.length) {
+    ctx.fillStyle = isDark ? '#e2e8f0' : '#334155';
+    ctx.font = 'bold 30px "PingFang TC", "Microsoft JhengHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('請先點擊上方「載入／起草該月排班」，此處將即時繪製高對比排班圖', W / 2, H / 2);
+    return;
+  }
+
+  var tableW = W - padX * 2;
+  var labelColW = 190;
+  var sunColW = (tableW - labelColW) / sundays.length;
+
+  var drawCell = function(x, y, w, h, text, opts) {
+    opts = opts || {};
+    if (opts.bg) {
+      ctx.fillStyle = opts.bg;
+      ctx.fillRect(x, y, w, h);
+    }
+    ctx.strokeStyle = isDark ? '#ffffff' : '#334155';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(x, y, w, h);
+
+    ctx.fillStyle = opts.color || (isDark ? '#ffffff' : '#0f172a');
+    var fontSize = opts.size || 27;
+    var weight = opts.bold ? 'bold ' : '600 ';
+    ctx.font = weight + fontSize + 'px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+    // Auto-shrink slightly if text is wider than cell
+    while (ctx.measureText(text).width > w - 22 && fontSize > 16) {
+      fontSize -= 2;
+      ctx.font = weight + fontSize + 'px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + w / 2, y + h / 2 + 1);
+  };
+
+  var isCommunionDay = function(dIso) {
+    var s1 = byKey[dIso + '|communion_prep'];
+    var s2 = byKey[dIso + '|communion_servers'];
+    return (s1 && s1.status !== 'na') || (s2 && s2.status !== 'na');
+  };
+
+  // Row 0: Header
+  var y0 = padY;
+  var hdrBg = isDark ? '#0b0b0b' : '#1e3a8a';
+  var hdrColor = '#ffffff';
+  drawCell(padX, y0, labelColW, rowH, '時間', { bg: hdrBg, color: hdrColor, bold: true, size: 28 });
+  sundays.forEach(function(dIso, idx) {
+    var x = padX + labelColW + idx * sunColW;
+    var hdrTxt = _formatUsDate(dIso) + (isCommunionDay(dIso) ? '（聖餐主日）' : '');
+    drawCell(x, y0, sunColW, rowH, hdrTxt, { bg: hdrBg, color: hdrColor, bold: true, size: 26 });
+  });
+
+  // Rows 1..7: Per-Sunday Roles
+  roles.forEach(function(r, rIdx) {
+    var y = padY + (rIdx + 1) * rowH;
+    var rowBg = isDark ? '#000000' : (rIdx % 2 === 0 ? '#ffffff' : '#f8fafc');
+    drawCell(padX, y, labelColW, rowH, r.label, { bg: isDark ? '#0b0b0b' : '#eff6ff', color: isDark ? '#ffffff' : '#1e3a8a', bold: true, size: 26 });
+    sundays.forEach(function(dIso, cIdx) {
+      var x = padX + labelColW + cIdx * sunColW;
+      var s = byKey[dIso + '|' + r.key];
+      var val = s && s.status === 'na' ? 'NA' : (s && s.assignee_names ? s.assignee_names : '');
+      drawCell(x, y, sunColW, rowH, val, { bg: rowBg, bold: val === 'NA', size: 26 });
+    });
+  });
+
+  // Footer row: 網頁及幻燈片支持
+  var fy = padY + (roles.length + 1) * rowH;
+  var footSlot = byKey['MONTH|web_slides'];
+  var footTxt = '網頁及幻燈片支持：' + (footSlot && footSlot.assignee_names ? footSlot.assignee_names : '（待定）');
+  drawCell(padX, fy, tableW, rowH, footTxt, { bg: isDark ? '#0b0b0b' : '#f1f5f9', color: isDark ? '#ffffff' : '#0f172a', bold: true, size: 27 });
+}
+
+function shareRosterPngMobile() {
+  var canvas = document.getElementById('rosterCanvas');
+  var ym = (document.getElementById('rstMonth').value || 'roster').trim();
+  canvas.toBlob(function(blob) {
+    if (!blob) { setMsg('rstShareMsg', '❌ 圖片產生失敗，請重試。', 'err'); return; }
+    var file = new File([blob], 'PNCC_Roster_' + ym + '.png', { type: 'image/png' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        title: 'PNCC ' + ym + ' 主日崇拜服事表',
+        text: 'PNCC ' + ym + ' 主日崇拜服事排班總表',
+        files: [file]
+      }).then(function() {
+        setMsg('rstShareMsg', '✅ 已開啟系統分享面板，請選擇微信或 LINE 群組傳送！', 'ok');
+      }).catch(function(err) {
+        if (err && err.name === 'AbortError') return;
+        downloadRosterPng();
+        setMsg('rstShareMsg', 'ℹ️ 目前瀏覽器環境不支援直接檔案分享，已自動為您下載 PNG 圖片，可直接從相簿／檔案發送至微信或 LINE！', 'warn');
+      });
+    } else {
+      downloadRosterPng();
+      setMsg('rstShareMsg', 'ℹ️ 此裝置／iframe 不支援手機原生檔案分享，已自動下載 PNG（電腦請直接點「📋 電腦一鍵複製 PNG 圖片」貼入微信／LINE）！', 'warn');
+    }
+  }, 'image/png');
+}
+
+function copyRosterPngDesktop() {
+  var canvas = document.getElementById('rosterCanvas');
+  canvas.toBlob(function(blob) {
+    if (!blob) { setMsg('rstShareMsg', '❌ 圖片產生失敗。', 'err'); return; }
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {
+        setMsg('rstShareMsg', '✅ 已將 PNG 排班圖複製到剪貼簿！直接切到個人微信或 LINE 對話框按 ⌘V (Mac) / Ctrl+V (Win) 即可發圖！', 'ok');
+      }).catch(function() {
+        downloadRosterPng();
+        setMsg('rstShareMsg', 'ℹ️ Google 網頁安全框限制剪貼簿寫入圖片，已自動為您下載 PNG 檔案，直接拖進微信／LINE 視窗即可發送！', 'warn');
+      });
+    } else {
+      downloadRosterPng();
+      setMsg('rstShareMsg', 'ℹ️ 瀏覽器不支援直接複製圖片，已改為下載 PNG 圖片供拖曳至微信／LINE！', 'warn');
+    }
+  }, 'image/png');
+}
+
+function downloadRosterPng() {
+  var canvas = document.getElementById('rosterCanvas');
+  var ym = (document.getElementById('rstMonth').value || 'roster').trim();
+  var link = document.createElement('a');
+  link.download = 'PNCC_Roster_' + ym + '.png';
+  link.href = canvas.toDataURL('image/png');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setMsg('rstShareMsg', '✅ 已下載高解析度排班圖 PNCC_Roster_' + esc(ym) + '.png！', 'ok');
+}
+
+function copyRosterText() {
+  var ym = (document.getElementById('rstMonth').value || '').trim();
+  var slots = getMonthRosterSlots();
+  var sundays = Array.from(new Set(slots.filter(function(s) { return s.date_iso !== 'MONTH'; }).map(function(s) { return s.date_iso; }))).sort();
+  var roles = ((STATE && STATE.worshipRoles) || []).filter(function(r) { return !r.monthly_shared; });
+  var byKey = {};
+  slots.forEach(function(s) { byKey[s.date_iso + '|' + s.role_key] = s; });
+  var lines = ['⛪ 賓州新城基督教會 (PNCC) ' + ym + ' 主日崇拜服事表', ''];
+  sundays.forEach(function(dIso) {
+    var isComm = (byKey[dIso + '|communion_prep'] && byKey[dIso + '|communion_prep'].status !== 'na');
+    lines.push('📅 ' + _formatUsDate(dIso) + (isComm ? '（聖餐主日）' : ''));
+    roles.forEach(function(r) {
+      var s = byKey[dIso + '|' + r.key];
+      if (!s || s.status === 'na') return;
+      lines.push('  • ' + r.label + '：' + (s.assignee_names || '待定'));
+    });
+    lines.push('');
+  });
+  var foot = byKey['MONTH|web_slides'];
+  lines.push('💻 網頁及幻燈片支持：' + (foot && foot.assignee_names ? foot.assignee_names : '待定'));
+  var text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      setMsg('rstShareMsg', '✅ 已複製繁體文字版排班表！直接貼到微信或 LINE 群即可。', 'ok');
+    });
+  } else {
+    prompt('請複製以下排班文字：', text);
+  }
+}
+
+// ==============================================================================
+// Vacation Mode & Short-Notice Reassignment UI Handlers
+// ==============================================================================
+function doAddMyVacation() {
+  setMsg('vacMsg', '⏳ 正在登記休假時段並檢查已排任務...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('vacMsg', esc(r.message), r.shortNoticeCount ? 'warn' : 'ok');
+      document.getElementById('vacReason').value = '';
+      if (r.wechatDraft) {
+        document.getElementById('vacWechatText').value = r.wechatDraft;
+        document.getElementById('vacWechatBox').classList.remove('hidden');
+      } else {
+        document.getElementById('vacWechatBox').classList.add('hidden');
+      }
+    })
+    .withFailureHandler(function(e) { setMsg('vacMsg', '❌ ' + esc(e.message), 'err'); })
+    .addVacationWeb(TOKEN, {
+      start_date: document.getElementById('vacStart').value,
+      end_date: document.getElementById('vacEnd').value,
+      start_time: document.getElementById('vacStartTime').value,
+      end_time: document.getElementById('vacEndTime').value,
+      reason: document.getElementById('vacReason').value
+    });
+}
+
+function doAdminAddVacationForMember() {
+  var em = document.getElementById('admMemberSel').value;
+  if (!em) return;
+  setMsg('admVacMsg', '⏳ 正在代該同工登記休假並通知相關負責人...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('admVacMsg', esc(r.message), r.shortNoticeCount ? 'warn' : 'ok');
+      document.getElementById('admVacReason').value = '';
+    })
+    .withFailureHandler(function(e) { setMsg('admVacMsg', '❌ ' + esc(e.message), 'err'); })
+    .addVacationWeb(TOKEN, {
+      target_email: em,
+      start_date: document.getElementById('admVacStart').value,
+      end_date: document.getElementById('admVacEnd').value,
+      reason: document.getElementById('admVacReason').value
+    });
+}
+
+function doCancelVacation(vacId) {
+  if (!confirm('確定要取消此休假／不可服事時段嗎？')) return;
+  setMsg('vacMsg', '⏳ 正在取消休假紀錄...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('vacMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('vacMsg', '❌ ' + esc(e.message), 'err'); })
+    .cancelVacationWeb(TOKEN, vacId);
+}
+
+function _isMemberOnVacationOnDate(email, dateIso) {
+  var em = String(email || '').trim().toLowerCase();
+  return (STATE.visibleVacations || []).some(function(v) {
+    return (v.member_email || '').trim().toLowerCase() === em && v.status !== 'cancelled' && dateIso >= v.start_date && dateIso <= v.end_date;
+  });
+}
+
+function renderReassignmentQueue() {
+  var box = document.getElementById('reassignQueueBox');
+  if (!box) return;
+  var list = (STATE && STATE.reassignmentQueue) || [];
+  if (!list.length) {
+    box.innerHTML = '<p style="font-size:13px;color:#64748b;">✅ 目前沒有待處理的休假代班或文檔待同步事項。</p>';
+    return;
+  }
+  box.innerHTML = list.map(function(rq, idx) {
+    var isShort = String(rq.is_short_notice || '').toUpperCase() === 'TRUE';
+    var badge = rq.status === 'open'
+      ? (isShort ? '<span class="st-chip st-change">🚨 短通知急需替補（剩 ' + esc(rq.days_until) + ' 天）</span>' : '<span class="st-chip st-pending">🏖️ 請假待替補</span>')
+      : '<span class="st-chip st-confirmed">✅ 已替補：' + esc(rq.replacement_name) + '</span>';
+    var docBadge = rq.docs_sync_status === 'needs_doc_update'
+      ? '<span class="st-chip st-change">📄 待更新週報／PPT／網站文檔</span>'
+      : (rq.docs_sync_status === 'synced' ? '<span class="st-chip st-confirmed">📄 線上與文檔已同步</span>' : '');
+
+    var actionHtml = '';
+    if (rq.status === 'open') {
+      var opts = (STATE.visibleMembers || []).filter(function(m) { return m.email !== (rq.original_email || '').toLowerCase(); }).map(function(m) {
+        var onVac = _isMemberOnVacationOnDate(m.email, rq.date_iso);
+        return '<option value="' + esc(m.email) + '">' + (onVac ? '🏖️[休假中] ' : '✅ ') + esc(m.name + m.title) + ' (' + esc(m.email) + ')</option>';
+      }).join('');
+      var adminGrantChk = (STATE.capabilities && STATE.capabilities.isAdmin)
+        ? '<label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;color:#1d4ed8;"><input id="repGrant_' + idx + '" type="checkbox" checked> 🔑 補齊所需 Drive 權限</label>'
+        : '';
+      actionHtml =
+        '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        '<select id="repSel_' + idx + '" style="max-width:290px;padding:6px 8px;font-size:12.5px;">' + opts + '</select>' +
+        '<input id="repNote_' + idx + '" type="text" placeholder="備註（選填）" style="max-width:190px;padding:6px 8px;font-size:12.5px;">' +
+        adminGrantChk +
+        '<label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;"><input id="repDocs_' + idx + '" type="checkbox" checked> 通知文檔／PPT 同工</label>' +
+        '<label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;"><input id="repProxy_' + idx + '" type="checkbox" checked> 代簽確認</label>' +
+        '<button class="btn green" style="padding:6px 12px;font-size:12.5px;" onclick="doResolveReassignment(' + idx + ')">🔄 確認替補並更新線上資料</button>' +
+        '</div>';
+    } else if (rq.docs_sync_status === 'needs_doc_update') {
+      actionHtml =
+        '<div style="margin-top:8px;">' +
+        '<button class="btn teal" style="padding:5px 12px;font-size:12.5px;" onclick="doMarkDocsSynced(\'' + esc(rq.request_id) + '\')">✅ 已更新週報／PPT／網站，標記文檔已同步</button>' +
+        '</div>';
+    }
+
+    return '<div style="border:1.5px solid ' + (rq.status === 'open' && isShort ? '#ef4444' : '#cbd5e1') + ';border-radius:10px;padding:10px 12px;margin:8px 0;background:' + (rq.status === 'open' ? '#fff7ed' : '#f8fafc') + ';">' +
+      '<div><strong>' + esc(rq.date_iso) + ' · ' + esc(rq.group_or_role) + '</strong>（原定：' + esc(rq.original_name) + '） &nbsp; ' + badge + ' ' + docBadge + '</div>' +
+      '<div style="font-size:12px;color:#475569;margin-top:3px;">原因：' + esc(rq.reason || '休假') + ' ｜ 類型：' + (rq.source_type === 'roster' ? '主日崇拜排班' : '團契／事工任務') + '</div>' +
+      actionHtml + '</div>';
+  }).join('');
+}
+
+function doResolveReassignment(idx) {
+  var rq = (STATE.reassignmentQueue || [])[idx];
+  if (!rq) return;
+  var sel = document.getElementById('repSel_' + idx);
+  var repEmail = sel ? sel.value : '';
+  if (!repEmail) { setMsg('reassignMsg', '⚠️ 請選擇替補同工！', 'warn'); return; }
+  setMsg('reassignMsg', '⏳ 正在更新線上排班、通知雙方並提醒文檔同工...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('reassignMsg', esc(r.message), 'ok');
+      if (r.wechatDraft) {
+        document.getElementById('reassignWechatText').value = r.wechatDraft;
+        document.getElementById('reassignWechatBox').classList.remove('hidden');
+      }
+    })
+    .withFailureHandler(function(e) { setMsg('reassignMsg', '❌ ' + esc(e.message), 'err'); })
+    .resolveReassignmentWeb(TOKEN, {
+      request_id: rq.request_id,
+      replacement_email: repEmail,
+      notes: (document.getElementById('repNote_' + idx) || {}).value || '',
+      auto_grant_drive_role: (document.getElementById('repGrant_' + idx) || {}).checked === true,
+      notify_docs_team: (document.getElementById('repDocs_' + idx) || {}).checked !== false,
+      proxy_confirm: (document.getElementById('repProxy_' + idx) || {}).checked === true
+    });
+}
+
+function doMarkDocsSynced(requestId) {
+  setMsg('reassignMsg', '⏳ 正在標記文檔已同步...', 'ok');
+  google.script.run
+    .withSuccessHandler(function(r) {
+      STATE = r.state;
+      renderAll();
+      setMsg('reassignMsg', esc(r.message), 'ok');
+    })
+    .withFailureHandler(function(e) { setMsg('reassignMsg', '❌ ' + esc(e.message), 'err'); })
+    .markDocsSyncedWeb(TOKEN, requestId);
+}
+</script>
+</body>
+</html>
